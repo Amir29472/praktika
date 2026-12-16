@@ -156,7 +156,10 @@ async function renderCabins() {
   let cabins = [];
   try {
     cabins = await (await fetch('/api/cabins')).json();
-  } catch { return; }
+  } catch {
+    cabins = (window.BT_DEFAULTS && window.BT_DEFAULTS.cabins) || [];
+    if (!cabins.length) return;
+  }
 
   grid.innerHTML = cabins.map((c, i) => `
     <a class="cabin-card reveal" href="/barn.html?id=${c.id}" style="--d:${(i * 0.12).toFixed(2)}s" data-id="${c.id}" aria-label="${c.name} — подробнее">
@@ -191,7 +194,10 @@ async function renderServices() {
   let services = [];
   try {
     services = await (await fetch('/api/services')).json();
-  } catch { return; }
+  } catch {
+    services = (window.BT_DEFAULTS && window.BT_DEFAULTS.services) || [];
+    if (!services.length) return;
+  }
 
   wrap.innerHTML = services.map((s, i) => `
     <article class="exp-card glass reveal" style="--d:${(i * 0.14).toFixed(2)}s">

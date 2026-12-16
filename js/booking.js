@@ -46,7 +46,8 @@
     let cabins = (window.barnData && window.barnData.cabins) || [];
     if (!cabins.length) {
       try { cabins = await (await fetch('/api/cabins')).json(); }
-      catch { bkCabins.innerHTML = '<span class="bk-err">Не удалось загрузить домики</span>'; return; }
+      catch { cabins = (window.BT_DEFAULTS && window.BT_DEFAULTS.cabins) || []; }
+      if (!cabins.length) { bkCabins.innerHTML = '<span class="bk-err">Не удалось загрузить домики</span>'; return; }
     }
     state.cabins = cabins;
     if (bkCabins) {
