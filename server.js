@@ -3,6 +3,7 @@ const cookieParser = require('cookie-parser');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 const db = require('./db');
 const seed = require('./seed');
@@ -574,7 +575,22 @@ function autoOpenBrowser(url) {
   } catch {}
 }
 
+function getLanIps() {
+  const ips = [];
+  try {
+    const ifaces = os.networkInterfaces();
+    for (const name of Object.keys(ifaces)) {
+      for (const net of ifaces[name] || []) {
+        // только IPv4-адреса локальной сети (не внутренний 127.0.0.1)
+        if (net.family === 'IPv4' && !net.internal) ips.push(net.address);
+      }
+    }
+  } catch {}
+  return [...new Set(ips)];
+}
+
 function printBanner(port, fallback) {
+  const lanIps = getLanIps();
   console.log('──────────────────────────────────────────────');
   if (fallback) {
     console.log(`ВНИМАНИЕ: порт ${PORT || 3000} занят другим приложением`);
@@ -584,6 +600,15 @@ function printBanner(port, fallback) {
   }
   console.log(`Barn Terskol:  http://localhost:${port}`);
   console.log(`Админка:       http://localhost:${port}/admin.html`);
+  if (lanIps.length) {
+    console.log('──────────────────────────────────────────────');
+    console.log('Открыть с телефона / других ПК этой же Wi-Fi сети:');
+    for (const ip of lanIps) {
+      console.log(`               http://${ip}:${port}`);
+    }
+    console.log('Если не открывается — запустите open-firewall.bat от имени администратора');
+    console.log('(или разрешите Node.js в брандмауэре Windows при первом запуске).');
+  }
   console.log('──────────────────────────────────────────────');
   console.log(`Пароль админки: ${ADMIN_PASSWORD}`);
   console.log('Хранится в .env (ADMIN_PASSWORD). Файл .env в .gitignore.');
@@ -599,7 +624,8 @@ function startServer(index) {
     process.exit(1);
   }
   const port = PORT_CANDIDATES[index];
-  const srv = app.listen(port, () => printBanner(port, index > 0));
+  // слушаем на всех интерфейсах — сайт доступен с других ПК локальной сети
+  const srv = app.listen(port, '0.0.0.0', () => printBanner(port, index > 0));
   srv.on('error', (err) => {
     if (err && err.code === 'EADDRINUSE') {
       console.log(`Порт ${port} занят — пробую следующий...`);

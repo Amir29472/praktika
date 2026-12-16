@@ -1,5 +1,7 @@
 node_modules/
 data/barn.db
+data/barn.db-shm
+data/barn.db-wal
 data/security.log
 .env
 .DS_Store
