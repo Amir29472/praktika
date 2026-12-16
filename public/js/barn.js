@@ -13,7 +13,8 @@
   // ---------- заполнение страницы ----------
   async function load() {
     let cabins = [];
-    try { cabins = await (await fetch('/api/cabins')).json(); } catch { return; }
+    try { cabins = await (await fetch('/api/cabins')).json(); }
+    catch { cabins = (window.BT_DEFAULTS && window.BT_DEFAULTS.cabins) || []; if (!cabins.length) return; }
     const c = cabins.find((x) => x.id === cabinId);
     if (!c) { location.replace('/barn.html?id=' + (cabins[0] ? cabins[0].id : 1)); return; }
     cabinId = c.id;
