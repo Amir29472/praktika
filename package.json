@@ -1,0 +1,27 @@
+{
+  "name": "barn-terskol",
+  "version": "2.1.0",
+  "description": "Сервис онлайн-бронирования барнов Barn Terskol (Приэльбрусье) + защищённая админка",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "booking",
+    "cabins",
+    "elbrus",
+    "terskol",
+    "barn"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+data/barn.db
+data/security.log
+.env
+.DS_Store
+Thumbs.db

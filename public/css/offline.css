@@ -1,0 +1,227 @@
+/* ============================================================
+   BARN TERSKOL — «Alpine Futurism» · Offline retention module
+   Удержание гостя при плохой связи: оверлей + плашка + тост
+   ============================================================ */
+
+html.net-lock, html.net-lock body { overflow: hidden !important; }
+
+/* самодостаточная палитра модуля (fallback для страниц без landing.css) */
+.net-overlay, .net-pill, .net-toast {
+  --bt-amber: var(--amber, #F5A94B);
+  --bt-amber-hot: var(--amber-hot, #FFC470);
+  --bt-ice: var(--ice, #A8C8E8);
+  --bt-white: var(--white, #F6F7F9);
+  --bt-capsule: var(--r-capsule, 999px);
+  --bt-f-head: var(--f-head, 'Unbounded', 'Arial Black', sans-serif);
+  --bt-f-body: var(--f-body, 'Manrope', 'Segoe UI', sans-serif);
+}
+
+/* ---------- оверлей ---------- */
+.net-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(120% 90% at 50% 110%, rgba(43, 74, 115, 0.35), transparent 60%),
+    rgba(7, 11, 20, 0.82);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.net-overlay.is-on { opacity: 1; }
+.net-overlay[hidden] { display: none; }
+
+.net-card {
+  position: relative;
+  width: min(460px, 100%);
+  padding: 46px 36px 30px;
+  border-radius: 28px;
+  text-align: center;
+  overflow: hidden;
+  transform: scale(0.94) translateY(14px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.net-overlay.is-on .net-card { transform: scale(1) translateY(0); }
+
+/* эмблема: домик-орбита с пульсирующими кольцами сигнала */
+.net-visual {
+  position: relative;
+  width: 118px; height: 118px;
+  margin: 0 auto 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+.net-visual svg.net-mark {
+  width: 58px; height: 58px;
+  filter: drop-shadow(0 0 14px rgba(245, 169, 75, 0.5));
+  animation: netFloat 3.6s ease-in-out infinite;
+}
+.net-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(168, 200, 232, 0.5);
+  animation: netPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.net-ring.net-ring-2 { animation-delay: 1.3s; border-color: rgba(245, 169, 75, 0.4); }
+@keyframes netPulse {
+  0%   { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@keyframes netFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.net-kicker {
+  display: block;
+  font-family: var(--bt-f-body);
+  font-weight: 600; font-size: 11px;
+  letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--bt-amber-hot);
+  margin-bottom: 14px;
+}
+.net-title {
+  font-family: var(--bt-f-head);
+  font-weight: 700; font-size: 21px; line-height: 1.3;
+  color: var(--bt-white);
+  margin-bottom: 14px;
+}
+.net-text {
+  font-size: 14.5px; line-height: 1.7; font-weight: 300;
+  color: rgba(246, 247, 249, 0.82);
+  margin-bottom: 22px;
+}
+.net-text b { font-weight: 600; color: var(--bt-amber-hot); }
+
+/* статус проверки */
+.net-status {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--bt-f-body);
+  font-size: 13px; font-weight: 500;
+  color: var(--bt-ice);
+  margin-bottom: 22px;
+  min-height: 20px;
+}
+.net-dots { display: inline-flex; gap: 5px; }
+.net-dots i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ice-strong, #5E8FC4);
+  animation: netDot 1.2s ease-in-out infinite;
+}
+.net-dots i:nth-child(2) { animation-delay: 0.18s; background: var(--bt-amber); }
+.net-dots i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes netDot {
+  0%, 100% { transform: translateY(0);    opacity: 0.45; }
+  50%      { transform: translateY(-5px); opacity: 1; }
+}
+.net-status.is-bad { color: var(--bt-amber-hot); }
+.net-status.is-good { color: #8FD8B0; }
+
+/* кнопка повторной проверки (самодостаточная — не зависит от .cta-oval) */
+.net-retry {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  padding: 19px 30px;
+  border: 0; border-radius: var(--bt-capsule);
+  cursor: pointer;
+  font-family: var(--bt-f-body);
+  font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em;
+  color: #241300;
+  background: linear-gradient(100deg, var(--bt-amber), var(--bt-amber-hot));
+  box-shadow: 0 0 42px rgba(245, 169, 75, 0.42), 0 0 110px rgba(245, 169, 75, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.net-retry:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 0 64px rgba(245, 169, 75, 0.6), 0 0 130px rgba(245, 169, 75, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.net-retry.is-busy { pointer-events: none; opacity: 0.75; }
+
+/* примечание о сохранении данных */
+.net-note {
+  margin-top: 16px;
+  font-family: var(--bt-f-body);
+  font-size: 12px; line-height: 1.6; font-weight: 400;
+  color: rgba(168, 200, 232, 0.75);
+}
+.net-note svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; stroke: var(--bt-ice); }
+
+/* ссылка «свернуть» */
+.net-collapse {
+  display: inline-block;
+  margin-top: 14px;
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--bt-f-body);
+  font-size: 12.5px; font-weight: 500;
+  color: rgba(246, 247, 249, 0.5);
+  text-decoration: underline; text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+.net-collapse:hover { color: var(--bt-ice); }
+
+/* ---------- плавающая плашка (после «свернуть») ---------- */
+.net-pill {
+  position: fixed;
+  left: 50%; top: calc(14px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  z-index: 290;
+  display: flex; align-items: center; gap: 9px;
+  padding: 11px 18px;
+  border-radius: var(--bt-capsule);
+  background: rgba(13, 21, 36, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  font-family: var(--bt-f-body);
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--bt-white);
+  white-space: nowrap;
+  animation: netPillIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.net-pill[hidden] { display: none; }
+.net-pill .net-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--bt-amber);
+  box-shadow: 0 0 10px rgba(245, 169, 75, 0.8);
+  animation: netBlink 1.4s ease-in-out infinite;
+}
+@keyframes netBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes netPillIn { from { transform: translateX(-50%) translateY(-16px); opacity: 0; } }
+
+/* ---------- тост «связь вернулась» ---------- */
+.net-toast {
+  position: fixed;
+  left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(20px);
+  z-index: 320;
+  display: flex; align-items: center; gap: 11px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 15px 22px;
+  border-radius: 18px;
+  background: rgba(13, 21, 36, 0.92);
+  border: 1px solid rgba(143, 216, 176, 0.4);
+  box-shadow: 0 0 40px rgba(143, 216, 176, 0.14), 0 14px 40px rgba(0, 0, 0, 0.5);
+  font-family: var(--bt-f-body);
+  font-size: 13.5px; font-weight: 500;
+  color: var(--bt-white);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.net-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.net-toast[hidden] { display: none; }
+.net-toast svg { width: 19px; height: 19px; flex: none; stroke: #8FD8B0; }
+
+/* ---------- мобильная версия ---------- */
+@media (max-width: 768px) {
+  .net-overlay { padding: 16px; }
+  .net-card { padding: 36px 22px 24px; border-radius: 24px; }
+  .net-visual { width: 96px; height: 96px; margin-bottom: 16px; }
+  .net-visual svg.net-mark { width: 46px; height: 46px; }
+  .net-title { font-size: 17.5px; }
+  .net-text { font-size: 13.5px; margin-bottom: 18px; }
+  .net-card .net-retry { padding: 18px 26px; font-size: 13px; }
+  .net-toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 12.5px; padding: 13px 18px; }
+  .net-pill { max-width: calc(100vw - 28px); overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net-visual svg.net-mark, .net-ring, .net-dots i, .net-pill .net-dot { animation: none; }
+}

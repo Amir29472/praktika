@@ -1,0 +1,529 @@
+/* ============================================================
+   BARN TERSKOL — мобильная версия «как приложение»
+   Подключается после landing.css. Отдельный мобильный слой:
+   нижний таб-бар как в нативных приложениях, bottom-sheet
+   панели, свайп-карусель домиков, safe-area для iPhone.
+   На десктопе (от 761px) файл не влияет на вёрстку.
+   ============================================================ */
+
+/* ---------- общая мобильная гигиена ---------- */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body { overflow-x: hidden; }
+section[id], header[id], footer[id] { scroll-margin-top: 96px; }
+body[data-page] { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- бургер (визуально только ≤760px) ---------- */
+.nav-burger {
+  display: none;
+  width: 46px; height: 46px; flex-shrink: 0;
+  border-radius: 50%; border: 1px solid var(--glass-brd);
+  background: rgba(255, 255, 255, 0.07); cursor: pointer;
+  position: relative; margin-right: 2px; padding: 0;
+  transition: 0.25s;
+}
+.nav-burger:active { background: rgba(255, 255, 255, 0.16); }
+.nav-burger i {
+  position: absolute; left: 13px; width: 20px; height: 2px;
+  background: var(--white); border-radius: 2px; transition: 0.3s;
+}
+.nav-burger i:nth-child(1) { transform: translateY(-6px); }
+.nav-burger i:nth-child(3) { transform: translateY(6px); }
+.nav-burger.is-open i:nth-child(1) { transform: rotate(45deg); }
+.nav-burger.is-open i:nth-child(2) { opacity: 0; }
+.nav-burger.is-open i:nth-child(3) { transform: rotate(-45deg); }
+
+/* ============================================================
+   НИЖНИЙ ТАБ-БАР (как в нативном приложении)
+   ============================================================ */
+.app-tabbar {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 140;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+  background: rgba(9, 13, 23, 0.86);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.app-tabbar.is-hidden { transform: translateY(115%); }
+.app-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; min-height: 54px; padding: 5px 2px;
+  border: 0; background: none; cursor: pointer;
+  border-radius: 16px;
+  font-family: var(--f-body); font-weight: 700;
+  font-size: 9.5px; letter-spacing: 0.07em; text-transform: uppercase;
+  color: rgba(246, 247, 249, 0.52);
+  transition: color 0.2s, transform 0.15s;
+}
+.app-tab svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.app-tab:active { transform: scale(0.92); }
+.app-tab.is-on { color: var(--amber-hot); }
+.app-tab.is-on svg { filter: drop-shadow(0 0 7px rgba(245, 169, 75, 0.65)); }
+
+/* центральная кнопка «Бронь» — янтарная таблетка с glow */
+.app-tab--cta {
+  color: #131017;
+  background: linear-gradient(135deg, var(--amber), var(--amber-hot));
+  box-shadow: 0 0 26px rgba(245, 169, 75, 0.45);
+  border-radius: 999px;
+  margin: 0 3px;
+}
+.app-tab--cta.is-on { color: #131017; }
+
+/* ============================================================
+   ТОЧКИ-ИНДИКАТОРЫ свайп-каруселей (домики, преимущества, услуги)
+   ============================================================ */
+.app-dots { display: none; }
+
+/* ============================================================
+   APP-БЛОК БРОНИРОВАНИЯ: sticky-бар + bottom-sheet «Оформление».
+   На десктопе не существует — форма живёт в bk-stage как раньше.
+   ============================================================ */
+.bk-bar, .bk-sheet { display: none; }
+.bk-bar[hidden], .bk-sheet[hidden] { display: none !important; }
+
+/* ============================================================
+   РУЧКА (handle) bottom-sheet панелей
+   ============================================================ */
+.sheet-grab { display: none; }
+
+/* ---------- телефонная иконка в шапке ---------- */
+.nav-phone svg { display: none; }
+
+/* ---------- мобильное меню: fixed-слой поверх страницы ---------- */
+.m-menu { position: fixed; inset: 0; z-index: 150; }
+.m-menu[hidden] { display: none; }
+.m-menu-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(4, 7, 14, 0.72);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+
+/* ============================================================
+   ТЕЛЕФОН ≤ 760px — включаем «режим приложения»
+   ============================================================ */
+@media (max-width: 760px) {
+
+  /* ---------- шапка-апбар: логотип + телефон-кнопка ---------- */
+  .nav { top: 10px; width: calc(100% - 20px); gap: 10px; padding: 8px 12px 8px 14px; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand-name { font-size: 13px; letter-spacing: 0.1em; }
+  .brand-name small { letter-spacing: 0.26em; font-size: 8.5px; }
+  .nav-links, .nav-cta, .nav-burger { display: none; }
+  .nav-phone {
+    font-size: 0; /* прячем текст, оставляем круглую кнопку-иконку */
+    width: 46px; height: 46px; min-width: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-brd);
+    background: rgba(255, 255, 255, 0.07);
+    display: grid; place-items: center;
+    padding: 0; justify-content: center;
+  }
+  .nav-phone svg {
+    display: block; width: 20px; height: 20px;
+    fill: none; stroke: var(--amber-hot); stroke-width: 2;
+  }
+  .nav-phone:active { background: rgba(255, 255, 255, 0.18); }
+
+  /* ---------- ТАБ-БАР ---------- */
+  .app-tabbar { display: grid; }
+  body[data-page] { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  /* ---------- HERO ---------- */
+  .hero { min-height: 100svh; }
+  .hero-inner { min-height: 100svh; padding: 112px 18px 96px; }
+  .plate-a { width: 120%; left: -12%; top: 6%; height: 320px; border-radius: 40px 110px 44px 130px; }
+  .hero-title { font-size: clamp(34px, 10.5vw, 54px); margin: 26px 0 22px; }
+  .hero-title .hl:nth-child(2) { transform: translateX(14px); }
+  .hero-sub { font-size: 15px; margin: 4px 0 0; }
+  .hero-tags { margin-top: 28px; gap: 8px; }
+  .tag { padding: 10px 15px; font-size: 12.5px; gap: 7px; }
+  .tag svg { width: 13px; height: 13px; }
+  .hero-cta-row { margin-top: 24px; gap: 12px; flex-direction: column; align-items: stretch; text-align: center; }
+  .cta-oval { padding: 19px 30px; font-size: 13.5px; gap: 12px; justify-content: center; }
+  .cta-oval svg { width: 17px; height: 17px; }
+  .hero-alt { font-size: 12px; line-height: 1.55; text-align: center; }
+  .hero-alt b { white-space: normal; }
+  .scroll-hint { display: none; }
+
+  /* ---------- секции ---------- */
+  .section { padding: 80px 0 72px; }
+  .wrap { padding: 0 16px; }
+  .sec-head { margin-bottom: 36px; gap: 10px; }
+  .sec-head h2 { font-size: clamp(24px, 7.4vw, 38px); }
+  .sec-head .kicker { margin-bottom: 10px; letter-spacing: 0.26em; }
+  .sec-head p { font-size: 13.5px; max-width: 100%; }
+
+  /* ---------- ДОМИКИ: свайп-карусель со снапом ---------- */
+  .cabin-grid.cabins {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    contain: inline-size;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 16px 6px;
+    scrollbar-width: none;
+  }
+  .cabin-grid.cabins::-webkit-scrollbar { display: none; }
+  .cabin-card {
+    flex: 0 0 min(420px, 84%);
+    scroll-snap-align: center;
+    border-radius: 26px;
+  }
+  .cabin-card:nth-child(even) { margin-top: 0; }
+  .cabin-card:hover, .cabin-card:nth-child(even):hover {
+    transform: none; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  }
+  .cabin-photo { height: 400px; }
+  .sticker { opacity: 1; transform: translateY(0); }
+  .sticker-price { top: 14px; right: 12px; padding: 8px 14px; font-size: 12px; }
+  .sticker-cap { top: 14px; left: 12px; padding: 8px 14px; font-size: 12px; }
+  .cabin-more {
+    opacity: 1; transform: translate(-50%, 0);
+    bottom: 12px; left: 50%; padding: 11px 18px; font-size: 12px;
+    max-width: calc(100% - 20px); justify-content: center;
+  }
+  .cabin-info { left: 10px; right: 10px; bottom: 62px; padding: 14px 16px; border-radius: 18px 44px 18px 18px; }
+  .cabin-info h3 { font-size: 15.5px; }
+  .cabin-price { font-size: 15.5px; }
+  .cabins::after { display: none; }
+  .app-dots {
+    display: flex; justify-content: center; align-items: center;
+    gap: 7px; margin-top: 16px;
+  }
+  .app-dots i {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: rgba(246, 247, 249, 0.28);
+    transition: width 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+  .app-dots i.is-on { width: 22px; background: var(--amber-hot); box-shadow: 0 0 10px rgba(245, 169, 75, 0.5); }
+
+  /* ---------- терскол ---------- */
+  .ts-inner { min-height: auto; padding-top: 90px; padding-bottom: 70px; }
+  .ts-plate { padding: 32px 22px 28px; border-radius: 30px 74px 30px 30px; }
+  .ts-plate > p { font-size: 14px; }
+  .ts-counters { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 26px; }
+  .ts-counter { padding: 14px 14px 12px; border-radius: 18px 40px 18px 18px; }
+  .ts-counter b { font-size: 19px; }
+  .ts-counter span { font-size: 10.5px; margin-top: 5px; }
+
+  /* ---------- ПРЕИМУЩЕСТВА: свайп-карусель карточек ---------- */
+  .adv-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    contain: inline-size;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    margin: 0 -16px;
+    padding: 4px 16px 6px;
+    scrollbar-width: none;
+  }
+  .adv-grid::-webkit-scrollbar { display: none; }
+  .adv-grid > * {
+    flex: 0 0 min(400px, 86%);
+    scroll-snap-align: center;
+    margin: 0;
+  }
+  .adv-card { padding: 26px 22px 24px; border-radius: 34px 60px 36px 60px; min-height: 210px; }
+  .adv-card h3 { font-size: 17px; margin: 16px 0 8px; }
+  .adv-card p { font-size: 13.5px; line-height: 1.65; }
+  .adv-card .idx { top: 26px; right: 22px; }
+  .adv-ico { width: 54px; height: 54px; }
+  .adv-ico svg { width: 24px; height: 24px; }
+  .adv-photo { min-height: 280px; border-radius: 60px 40px 64px 40px; }
+  .adv-photo-cap { left: 12px; bottom: 12px; padding: 10px 16px 10px 14px; gap: 9px; }
+  .adv-photo-cap b { font-size: 17px; }
+  .adv-photo-cap span { font-size: 11px; }
+  .adv-cta { padding: 26px 22px; border-radius: 40px 70px 44px 60px; }
+  .adv-cta b { font-size: 18px; }
+
+  /* ---------- УСЛУГИ: свайп-карусель впечатлений ---------- */
+  .exp-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    contain: inline-size;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    margin: 0 -16px;
+    padding: 4px 16px 6px;
+    scrollbar-width: none;
+  }
+  .exp-grid::-webkit-scrollbar { display: none; }
+  .exp-card {
+    flex: 0 0 min(400px, 88%);
+    scroll-snap-align: center;
+    border-radius: 28px 64px 28px 28px;
+    display: flex; flex-direction: column;
+  }
+  .exp-photo { height: 200px; flex-shrink: 0; }
+  .exp-body { padding: 20px 18px 22px; display: flex; flex-direction: column; flex-grow: 1; }
+  .exp-body h3 { font-size: 17px; }
+  .exp-body p { font-size: 13.5px; line-height: 1.65; flex-grow: 1; }
+  .exp-cta { margin-top: 18px; width: 100%; justify-content: center; padding: 16px 20px; font-size: 13.5px; }
+  .exp-price { right: 12px; bottom: 12px; padding: 8px 14px; font-size: 13px; }
+
+  /* ---------- БРОНИРОВАНИЕ: app-блок из трёх шагов ----------
+     шаг 1 — чипы домиков (горизонтальная лента),
+     шаг 2 — календарь на месяц (свайп влево/вправо = смена месяца),
+     шаг 3 — sticky-бар с суммой + bottom-sheet «Оформление брони». */
+  /* minmax(0,1fr) — лента чипов не распирает сетку в ширину */
+  .bk-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .bk-left { padding: 22px 16px 18px; border-radius: 30px 64px 30px 30px; }
+  .bk-right { padding: 22px 16px 22px; border-radius: 30px; gap: 13px; }
+
+  /* шаг 1: чипы домиков — горизонтальная лента со снапом */
+  .bk-cabins {
+    display: flex; flex-wrap: nowrap;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    contain: inline-size;
+    gap: 8px;
+    margin: 0 -4px 20px;
+    padding: 2px 4px 6px;
+    scrollbar-width: none;
+  }
+  .bk-cabins::-webkit-scrollbar { display: none; }
+  .bk-cabin {
+    flex: 0 0 auto; scroll-snap-align: start;
+    white-space: nowrap;
+    padding: 12px 18px; border-radius: 20px 36px 20px 20px;
+  }
+  .bk-cabin b { font-size: 13px; }
+  .bk-cabin span { font-size: 11px; }
+
+  /* шаг 2: календарь — один месяц на всю ширину, дни крупнее */
+  .bk-months { grid-template-columns: 1fr; gap: 14px; }
+  .bk-month-name { font-size: 13px; margin-bottom: 9px; }
+  .bk-grid { gap: 3px; }
+  .bk-day {
+    aspect-ratio: auto; min-height: 43px;
+    font-size: 13.5px; font-weight: 700; border-radius: 11px;
+  }
+  .bk-wd { font-size: 9.5px; padding: 2px 0 6px; }
+  .bk-arrow { width: 44px; border-radius: 15px; }
+  .bk-arrow svg { width: 18px; height: 18px; }
+  .bk-legend { gap: 14px; margin-top: 16px; }
+  .lg { font-size: 10.5px; gap: 6px; }
+  .lg i { width: 13px; height: 13px; }
+
+  /* шаг 3a: sticky-бар с датами и суммой — всегда над таб-баром */
+  .bk-bar {
+    display: flex;
+    position: fixed;
+    left: 10px; right: 10px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    z-index: 139;
+    align-items: center; gap: 12px;
+    padding: 12px 14px 12px 18px;
+    border-radius: 24px 34px 24px 24px;
+    background: rgba(9, 13, 23, 0.90);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .bk-bar.is-down { transform: translateY(200%); }
+  .bk-bar-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .bk-bar-info b {
+    font-family: var(--f-head); font-weight: 700; font-size: 13.5px;
+    letter-spacing: 0.02em; color: var(--white);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bk-bar-info.is-warn b { color: var(--amber-hot); }
+  .bk-bar-info span {
+    font-size: 11px; color: rgba(246, 247, 249, 0.6);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bk-bar-btn {
+    flex-shrink: 0;
+    padding: 14px 20px; border: 0; cursor: pointer;
+    border-radius: 999px;
+    font-family: var(--f-head); font-weight: 700; font-size: 12.5px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: #131017;
+    background: linear-gradient(135deg, var(--amber), var(--amber-hot));
+    box-shadow: 0 0 22px rgba(245, 169, 75, 0.45);
+    transition: transform 0.15s;
+  }
+  .bk-bar-btn:active { transform: scale(0.94); }
+
+  /* шаг 3b: bottom-sheet «Оформление брони» с формой внутри */
+  .bk-sheet { position: fixed; inset: 0; z-index: 200; display: block; }
+  .bk-sheet-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(4, 7, 14, 0.74);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+  }
+  .bk-sheet-panel {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 0 22px calc(26px + env(safe-area-inset-bottom));
+    border-radius: 30px 64px 0 0;
+    max-height: 92dvh; overflow-y: auto;
+    animation: sheetUp 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .bk-sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 2px 0 18px;
+  }
+  .bk-sheet-head b {
+    font-family: var(--f-head); font-weight: 700; font-size: 16.5px;
+    letter-spacing: 0.02em;
+  }
+  .bk-sheet-x {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 50%; border: 1px solid var(--glass-brd);
+    background: rgba(255, 255, 255, 0.07);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .bk-sheet-x:active { background: rgba(255, 255, 255, 0.18); }
+  .bk-sheet-x svg { width: 16px; height: 16px; stroke: var(--white); }
+  /* форма внутри sheet — без двойного стекла и отступов */
+  .bk-sheet-panel .bk-right {
+    background: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 0; box-shadow: none;
+    padding: 0; border-radius: 0; gap: 13px;
+  }
+
+  /* поля формы: 16px, чтобы iOS не зумил при фокусе */
+  .bk-field > span { font-size: 10px; }
+  .bk-field output, .bk-field input, .bk-field select {
+    font-size: 16px; padding: 13px 15px; border-radius: 14px; min-height: 50px;
+  }
+  .bk-total { padding: 14px 16px; }
+  .bk-total b { font-size: 17px; }
+  .bk-total div { font-size: 12.5px; }
+  .bk-submit { padding: 18px 24px; font-size: 13.5px; }
+  .bk-hint { font-size: 11px; }
+
+  /* ---------- bottom-sheet: модалка заявки поднимается снизу ---------- */
+  .modal { place-items: end center; padding: 0; }
+  .modal-card {
+    width: 100%; max-width: none;
+    padding: 14px 22px calc(26px + env(safe-area-inset-bottom));
+    border-radius: 30px 64px 0 0;
+    max-height: 92dvh; overflow-y: auto;
+    animation: sheetUp 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  .modal-card h3 { font-size: 17px; max-width: 88%; }
+  .modal-x { top: 14px; right: 14px; width: 44px; height: 44px; }
+  .modal-card .cta-oval { padding: 17px 24px; font-size: 13px; }
+
+  /* ---------- мобильное меню: тоже bottom-sheet ---------- */
+  .m-menu { display: flex; align-items: flex-end; }
+  .m-menu[hidden] { display: none; }
+  .m-menu-panel {
+    margin: 0; width: 100%;
+    display: flex; flex-direction: column; align-items: stretch;
+    padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 30px 66px 0 0;
+    max-height: 88dvh; overflow-y: auto;
+    animation: sheetUp 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .m-menu-panel a {
+    padding: 15px 18px; border-radius: 18px;
+    font-family: var(--f-head); font-weight: 700; font-size: 15.5px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    transition: 0.2s;
+  }
+  .m-menu-panel a:active { background: rgba(245, 169, 75, 0.14); color: var(--amber-hot); }
+  .m-menu-tel {
+    margin-top: 10px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--f-body) !important; font-weight: 600 !important;
+    font-size: 15px !important; text-transform: none !important;
+    color: var(--ice);
+  }
+  .m-menu-tel svg { width: 16px; height: 16px; stroke: var(--amber-hot); }
+  .m-menu-panel .cta-oval {
+    margin-top: 12px; padding: 18px 28px; font-size: 13.5px;
+    width: 100%; justify-content: center;
+  }
+  .m-menu-note {
+    margin-top: 14px; font-size: 11.5px; line-height: 1.6;
+    color: rgba(246, 247, 249, 0.5); text-align: center;
+  }
+
+  /* ---------- ручки bottom-sheet видны только на телефоне ---------- */
+  .sheet-grab {
+    display: flex; justify-content: center; align-items: center;
+    height: 26px; flex-shrink: 0;
+    cursor: grab; touch-action: none;
+  }
+  .sheet-grab::before {
+    content: ''; width: 46px; height: 4.5px; border-radius: 999px;
+    background: rgba(246, 247, 249, 0.32);
+  }
+  .sheet-grab:active::before { background: rgba(246, 247, 249, 0.55); }
+
+  /* ---------- финальный блок + футер (с запасом под таб-бар) ---------- */
+  .night { padding: 90px 0 80px; }
+  .night h2 { font-size: clamp(26px, 8vw, 44px); }
+  .night p { font-size: 14px; margin: 16px auto 34px; }
+  .mtn-btn { min-width: 100%; height: 130px; font-size: 14.5px; padding-bottom: 30px; }
+  .night-meta { flex-direction: column; align-items: center; gap: 10px; margin-top: 34px; text-align: center; }
+  .night-meta div { font-size: 13.5px; }
+
+  footer { padding: 52px 0 calc(40px + env(safe-area-inset-bottom)); }
+  .foot-grid { gap: 26px; flex-direction: column; }
+  .foot-grid .brand { margin-right: 0; }
+  .foot-col { font-size: 13.5px; line-height: 1.9; }
+  .foot-col a { padding: 5px 0; display: inline-block; }
+  .foot-line { margin: 30px 0 20px; }
+  .copy { flex-direction: column; text-align: center; gap: 6px; }
+
+  /* ---------- страница барна ---------- */
+  .barn-hero { min-height: 62svh; }
+  .barn-hero-title { padding: 0 16px 44px; }
+  .barn-crumbs { font-size: 11px; margin-bottom: 16px; gap: 7px; }
+  .barn-crumbs a { padding: 6px 0; }
+  .barn-hero-sub { gap: 10px; }
+  .barn-type-chip { padding: 8px 16px; font-size: 11px; }
+  .barn-hero-price { font-size: 19px; }
+  .barn-body { padding: 56px 0 70px; }
+  .barn-cols { gap: 22px; }
+  .barn-block { margin-bottom: 34px; }
+  .barn-desc p { font-size: 14.5px; }
+  .barn-gallery-main { height: 250px; border-radius: 26px 54px 26px 26px; }
+  .barn-thumbs { gap: 7px; margin-top: 10px; }
+  .barn-thumb { width: calc((100% - 14px) / 3); height: 62px; border-radius: 14px 22px 14px 14px; }
+  .barn-side { gap: 14px; }
+  .barn-side .bk-left, .barn-side .bk-right { padding: 20px 14px 18px; }
+  .barn-side-title b { font-size: 16.5px; }
+  .barn-side .bk-months { grid-template-columns: 1fr; }
+  .barn-side .bk-day { min-height: 38px; font-size: 12px; }
+  .barn-feat { padding: 11px 15px; font-size: 12.5px; }
+  .barn-others { padding-bottom: 84px; }
+  .barn-mini { height: 230px; border-radius: 26px 60px 26px 26px; }
+}
+
+/* ============================================================
+   узкие экраны ≤ 360px (Galaxy Fold, старые iPhone SE)
+   ============================================================ */
+@media (max-width: 360px) {
+  .hero-title { font-size: clamp(30px, 9.6vw, 40px); }
+  .tag { padding: 9px 12px; font-size: 11.5px; }
+  .brand-name { font-size: 11.5px; }
+  .app-tab { font-size: 8.5px; }
+  .bk-bar-btn { padding: 13px 15px; font-size: 11.5px; }
+}
+
+/* ============================================================
+   на всех тач-устройствах: не залипаем на hover
+   ============================================================ */
+@media (hover: none) and (pointer: coarse) {
+  .adv-card:hover { transform: none; }
+  .exp-card:hover { transform: none; }
+  .barn-mini:hover { transform: none; }
+  .cabin-photo img, .exp-photo img, .barn-mini img, .adv-photo img { transform: none !important; }
+  .cta-oval:hover, .nav-cta:hover, .tag:hover { transform: none; }
+}
