@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>Barn Terskol — Админ-панель</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="/css/admin-mobile.css">
+<link rel="stylesheet" href="/css/offline.css">
+</head>
+<body>
+
+<!-- ============ ЭКРАН ВХОДА ============ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card glass grain">
+    <svg class="login-logo" viewBox="0 0 40 40" fill="none">
+      <path d="M4 32 L16 10 L23 22 L27 15 L36 32 Z" stroke="#F5A94B" stroke-width="2" fill="rgba(245,169,75,.12)" stroke-linejoin="round"/>
+      <circle cx="30" cy="9" r="3.2" stroke="#A8C8E8" stroke-width="1.6"/>
+    </svg>
+    <h1>Админ-панель<small>Barn Terskol</small></h1>
+    <label class="ad-field"><span>Пароль</span>
+      <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••••••">
+    </label>
+    <button class="btn-amber" id="loginBtn">Войти</button>
+    <div class="ad-msg" id="loginMsg" hidden></div>
+    <a class="login-back" href="/">← на сайт</a>
+  </div>
+</div>
+
+<!-- ============ РАБОЧАЯ ОБЛАСТЬ ============ -->
+<div class="app" id="app" hidden>
+  <header class="ad-top glass">
+    <div class="ad-brand">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M4 32 L16 10 L23 22 L27 15 L36 32 Z" stroke="#F5A94B" stroke-width="2" fill="rgba(245,169,75,.12)" stroke-linejoin="round"/>
+        <circle cx="30" cy="9" r="3.2" stroke="#A8C8E8" stroke-width="1.6"/>
+      </svg>
+      <b>BARN TERSKOL<small>АДМИНКА</small></b>
+    </div>
+    <div class="ad-top-actions">
+      <button class="btn-ghost" id="exportBtn" title="Скачать CSV со всеми бронями">CSV</button>
+      <button class="btn-ghost" id="logoutBtn">Выйти</button>
+    </div>
+  </header>
+
+  <!-- таб-бар вынесен из шапки: на телефоне фиксируется внизу экрана -->
+  <nav class="ad-tabs" id="adTabs">
+    <button class="tab is-on" data-tab="dash">Обзор</button>
+    <button class="tab" data-tab="bookings">Брони</button>
+    <button class="tab" data-tab="requests">Заявки</button>
+    <button class="tab" data-tab="cabins">Цены барнов</button>
+    <button class="tab" data-tab="services">Услуги</button>
+  </nav>
+
+  <main class="ad-main">
+
+    <!-- ============ ОБЗОР ============ -->
+    <section class="panel is-on" id="panel-dash">
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="card glass">
+        <h3>По домикам</h3>
+        <div class="table-wrap"><table id="byCabinTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ БРОНИ ============ -->
+    <section class="panel" id="panel-bookings">
+      <div class="filters glass">
+        <select id="fCabin"></select>
+        <select id="fStatus">
+          <option value="">Все статусы</option>
+          <option value="active">Активные</option>
+          <option value="cancelled">Отменённые</option>
+        </select>
+        <input type="text" id="fQuery" placeholder="Поиск: имя или телефон">
+        <button class="btn-amber" id="applyFilters">Найти</button>
+      </div>
+      <div class="card glass">
+        <div class="table-wrap"><table id="bookingsTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ ЗАЯВКИ ============ -->
+    <section class="panel" id="panel-requests">
+      <div class="card glass">
+        <div class="table-wrap"><table id="requestsTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ ЦЕНЫ БАРНОВ ============ -->
+    <section class="panel" id="panel-cabins">
+      <div class="card glass">
+        <h3>Стоимость за ночь</h3>
+        <p class="card-hint">Новая цена сразу применяется на сайте и в калькуляторе бронирования.</p>
+        <div class="price-list" id="cabinPriceList"></div>
+      </div>
+    </section>
+
+    <!-- ============ УСЛУГИ ============ -->
+    <section class="panel" id="panel-services">
+      <div class="card glass">
+        <h3>Услуги и впечатления</h3>
+        <p class="card-hint">Можно менять цену, единицу измерения и название — карточки на сайте обновятся после перезагрузки страницы гостями.</p>
+        <div class="price-list" id="servicePriceList"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/js/admin.js"></script>
+<script src="/js/offline.js"></script>
+</body>
+</html>
