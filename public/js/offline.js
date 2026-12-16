@@ -12,6 +12,19 @@
   'use strict';
   if (window.BTNet) return;
 
+  // На статичном хостинге (GitHub Pages, file://) нет бэкенда — пинг /api/health
+  // там всегда «падает», поэтому модуль проверки связи не запускаем.
+  if (/(^|\.)github\.io$/.test(location.hostname) || location.protocol === 'file:') {
+    window.BTNet = {
+      ping: function () { return Promise.resolve(true); },
+      evaluate: function () { return Promise.resolve(); },
+      retryNow: function () {},
+      state: function () { return { netDown: false, overlayOpen: false, fails: 0 }; },
+      down: function () {}, up: function () {}, open: function () {}, collapse: function () {}
+    };
+    return;
+  }
+
   var LS_KEY = 'bt_form_backup';
   var PING_MS = 6000;          // период фоновой проверки связи
   var TIMEOUT_MS = 4500;       // «интернет есть, но очень плохой»

@@ -10,13 +10,13 @@ window.BT_DEFAULTS = {
    "capacity_comfort": 4,
    "area": 72,
    "price_per_night": 15000,
-   "image_url": "/img/cabin-elbrus.jpg",
+   "image_url": "img/cabin-elbrus.jpg",
    "gallery": [
-    "/img/g/elbrus-1.jpg",
-    "/img/g/elbrus-2.jpg",
-    "/img/g/elbrus-3.jpg",
-    "/img/g/elbrus-4.jpg",
-    "/img/g/elbrus-5.jpg"
+    "img/g/elbrus-1.jpg",
+    "img/g/elbrus-2.jpg",
+    "img/g/elbrus-3.jpg",
+    "img/g/elbrus-4.jpg",
+    "img/g/elbrus-5.jpg"
    ],
    "features": [
     "2 этажа · 2 спальни",
@@ -38,12 +38,12 @@ window.BT_DEFAULTS = {
    "capacity_comfort": 3,
    "area": 50,
    "price_per_night": 8800,
-   "image_url": "/img/cabin-cheget.jpg",
+   "image_url": "img/cabin-cheget.jpg",
    "gallery": [
-    "/img/g/cheget-1.jpg",
-    "/img/g/cheget-2.jpg",
-    "/img/g/cheget-3.jpg",
-    "/img/g/cheget-4.jpg"
+    "img/g/cheget-1.jpg",
+    "img/g/cheget-2.jpg",
+    "img/g/cheget-3.jpg",
+    "img/g/cheget-4.jpg"
    ],
    "features": [
     "Центр Терскола",
@@ -65,12 +65,12 @@ window.BT_DEFAULTS = {
    "capacity_comfort": 3,
    "area": 50,
    "price_per_night": 9500,
-   "image_url": "/img/cabin-narzan.jpg",
+   "image_url": "img/cabin-narzan.jpg",
    "gallery": [
-    "/img/g/narzan-1.jpg",
-    "/img/g/narzan-2.jpg",
-    "/img/g/narzan-3.jpg",
-    "/img/g/narzan-4.jpg"
+    "img/g/narzan-1.jpg",
+    "img/g/narzan-2.jpg",
+    "img/g/narzan-3.jpg",
+    "img/g/narzan-4.jpg"
    ],
    "features": [
     "Вид на горную реку",
@@ -92,13 +92,13 @@ window.BT_DEFAULTS = {
    "capacity_comfort": 4,
    "area": 72,
    "price_per_night": 18000,
-   "image_url": "/img/cabin-azau.jpg",
+   "image_url": "img/cabin-azau.jpg",
    "gallery": [
-    "/img/g/azau-1.jpg",
-    "/img/g/azau-2.jpg",
-    "/img/g/azau-3.jpg",
-    "/img/g/azau-4.jpg",
-    "/img/g/azau-5.jpg"
+    "img/g/azau-1.jpg",
+    "img/g/azau-2.jpg",
+    "img/g/azau-3.jpg",
+    "img/g/azau-4.jpg",
+    "img/g/azau-5.jpg"
    ],
    "features": [
     "7 минут до подъёмника Азау",
@@ -119,7 +119,7 @@ window.BT_DEFAULTS = {
    "description": "Продолжительность ~4 часа. Внедорожник, гид, остановки у водопада и на смотровых площадках. Уровень сложности: лёгкий. Включён чай с горными травами.",
    "price": 3500,
    "price_unit": "за человека",
-   "image_url": "/img/srv-jeep.jpg"
+   "image_url": "img/srv-jeep.jpg"
   },
   {
    "id": 2,
@@ -127,7 +127,7 @@ window.BT_DEFAULTS = {
    "description": "Продолжительность ~3 часа. Спокойные лошади, инструктор, маршрут вдоль Баксанского ущелья. Уровень сложности: лёгкий. Подходит новичкам.",
    "price": 2500,
    "price_unit": "за человека",
-   "image_url": "/img/srv-horse.jpg"
+   "image_url": "img/srv-horse.jpg"
   },
   {
    "id": 3,
@@ -135,7 +135,7 @@ window.BT_DEFAULTS = {
    "description": "Продолжительность ~5 часов. Пеший маршрут с гидом по экотропе Азау–Чегет–Поляна Нарзанов. Уровень сложности: средний. Включён перекус.",
    "price": 1500,
    "price_unit": "за человека",
-   "image_url": "/img/srv-trail.jpg"
+   "image_url": "img/srv-trail.jpg"
   }
  ]
 };

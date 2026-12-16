@@ -160,9 +160,13 @@ async function renderCabins() {
     cabins = (window.BT_DEFAULTS && window.BT_DEFAULTS.cabins) || [];
     if (!cabins.length) return;
   }
+  cabins.forEach((c) => {
+    c.image_url = String(c.image_url || '').replace(/^\//, '');
+    c.gallery = (c.gallery || []).map((g) => String(g).replace(/^\//, ''));
+  });
 
   grid.innerHTML = cabins.map((c, i) => `
-    <a class="cabin-card reveal" href="/barn.html?id=${c.id}" style="--d:${(i * 0.12).toFixed(2)}s" data-id="${c.id}" aria-label="${c.name} — подробнее">
+    <a class="cabin-card reveal" href="barn.html?id=${c.id}" style="--d:${(i * 0.12).toFixed(2)}s" data-id="${c.id}" aria-label="${c.name} — подробнее">
       <div class="cabin-photo">
         <span class="sticker sticker-price">${fmtRub(c.price_per_night)} / ночь</span>
         <span class="sticker sticker-cap">до ${c.capacity} гостей</span>
@@ -198,6 +202,7 @@ async function renderServices() {
     services = (window.BT_DEFAULTS && window.BT_DEFAULTS.services) || [];
     if (!services.length) return;
   }
+  services.forEach((s) => { s.image_url = String(s.image_url || '').replace(/^\//, ''); });
 
   wrap.innerHTML = services.map((s, i) => `
     <article class="exp-card glass reveal" style="--d:${(i * 0.14).toFixed(2)}s">
@@ -294,7 +299,7 @@ async function renderServices() {
     } catch {
       mMsg.hidden = false;
       mMsg.className = 'bk-msg err';
-      mMsg.textContent = 'Сеть недоступна — попробуйте ещё раз.';
+      mMsg.textContent = 'Не получилось отправить онлайн. Позвоните +7 999 889-15-01 или напишите в Telegram @tau_elbrus_barnterskol — ответим сразу.';
     } finally {
       btn.disabled = false;
     }

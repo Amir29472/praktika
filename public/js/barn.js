@@ -15,8 +15,12 @@
     let cabins = [];
     try { cabins = await (await fetch('/api/cabins')).json(); }
     catch { cabins = (window.BT_DEFAULTS && window.BT_DEFAULTS.cabins) || []; if (!cabins.length) return; }
+    cabins.forEach((c) => {
+      c.image_url = String(c.image_url || '').replace(/^\//, '');
+      c.gallery = (c.gallery || []).map((g) => String(g).replace(/^\//, ''));
+    });
     const c = cabins.find((x) => x.id === cabinId);
-    if (!c) { location.replace('/barn.html?id=' + (cabins[0] ? cabins[0].id : 1)); return; }
+    if (!c) { location.replace('barn.html?id=' + (cabins[0] ? cabins[0].id : 1)); return; }
     cabinId = c.id;
     document.body.dataset.cabinId = String(c.id);
     window.barnData = window.barnData || {};
@@ -61,7 +65,7 @@
 
     // другие барны
     el('othersGrid').innerHTML = cabins.filter((x) => x.id !== c.id).map((x, i) => `
-      <a class="barn-mini reveal" href="/barn.html?id=${x.id}" style="--d:${(i * 0.12).toFixed(2)}s">
+      <a class="barn-mini reveal" href="barn.html?id=${x.id}" style="--d:${(i * 0.12).toFixed(2)}s">
         <img src="${x.image_url}" alt="${x.name}" loading="lazy">
         <div class="barn-mini-cap">
           <div><h4>${x.name}</h4><span>${x.type} · ${x.area} м² · до ${x.capacity} гостей</span></div>
