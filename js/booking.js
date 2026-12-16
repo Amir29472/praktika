@@ -5,7 +5,7 @@
 
   const el = (id) => document.getElementById(id);
   // Режим страницы домика: на /barn.html календарь только для барна из ?id=N
-  const FIXED_CABIN = location.pathname === '/barn.html'
+  const FIXED_CABIN = location.pathname.endsWith('/barn.html')
     ? (Number(new URLSearchParams(location.search).get('id')) || 1)
     : (document.body.dataset.cabinId ? Number(document.body.dataset.cabinId) : null);
   const bkCabins = el('bkCabins'), bkMonths = el('bkMonths');
@@ -310,7 +310,7 @@
         if (r.status === 409) loadBusy();
       }
     } catch {
-      showMsg('err', 'Сеть недоступна — попробуйте ещё раз.');
+      showMsg('err', 'Не получилось отправить онлайн. Позвоните +7 999 889-15-01 или напишите в Telegram @tau_elbrus_barnterskol — подтвердим бронь сразу.');
     } finally {
       bkSubmit.disabled = false;
     }
