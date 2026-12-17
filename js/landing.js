@@ -17,6 +17,28 @@ if (burger && mMenu) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mMenu.hidden) menuOpen(false); });
 }
 
+// ---------- 0b. Навигация: стекло при скролле + подсветка активной секции ----------
+const siteNav = document.getElementById('siteNav');
+if (siteNav) {
+  const navScrolled = () => siteNav.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', navScrolled, { passive: true });
+  navScrolled();
+
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-spy]'));
+  if (navLinks.length) {
+    const spySections = navLinks
+      .map((a) => document.getElementById(a.dataset.spy))
+      .filter(Boolean);
+    const setActive = (id) => navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.spy === id));
+    const nspy = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id);
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: [0, 0.25, 0.6] });
+    spySections.forEach((s) => nspy.observe(s));
+  }
+}
+
 // ---------- 0. Форматирование ----------
 const fmtRub = (n) => n.toLocaleString('ru-RU') + ' ₽';
 

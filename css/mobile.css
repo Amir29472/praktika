@@ -107,9 +107,15 @@ body[data-page] { -webkit-tap-highlight-color: transparent; }
    ============================================================ */
 @media (max-width: 760px) {
 
-  /* ---------- шапка-апбар: логотип + телефон-кнопка ---------- */
-  .nav { top: 10px; width: calc(100% - 20px); gap: 10px; padding: 8px 12px 8px 14px; }
-  .brand svg { width: 30px; height: 30px; }
+  /* ---------- шапка-апбар: полноширинное стекло, логотип + телефон-кнопка ---------- */
+  .nav {
+    top: 0; width: 100%; height: 62px;
+    gap: 10px; padding: 0 14px;
+    background: rgba(7, 11, 20, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .brand svg { width: 34px; height: 34px; }
   .brand-name { font-size: 13px; letter-spacing: 0.1em; }
   .brand-name small { letter-spacing: 0.26em; font-size: 8.5px; }
   .nav-links, .nav-cta, .nav-burger { display: none; }
@@ -275,10 +281,28 @@ body[data-page] { -webkit-tap-highlight-color: transparent; }
      шаг 3 — sticky-бар с суммой + bottom-sheet «Оформление брони». */
   /* minmax(0,1fr) — лента чипов не распирает сетку в ширину */
   .bk-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .bk-left { padding: 22px 16px 18px; border-radius: 30px 64px 30px 30px; }
+  .bk-left { padding: 20px 14px 16px; border-radius: 30px 64px 30px 30px; }
   .bk-right { padding: 22px 16px 22px; border-radius: 30px; gap: 13px; }
 
-  /* шаг 1: чипы домиков — горизонтальная лента со снапом */
+  /* конструктор: шаги — горизонтальная лента, панель компактнее */
+  .bk-wizard { padding: 18px 12px; border-radius: 32px 60px 32px 32px; }
+  .bk-steps {
+    gap: 8px; padding-bottom: 16px; margin-bottom: 20px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .bk-steps::-webkit-scrollbar { display: none; }
+  .bk-step-line { display: none; }
+  .bk-step {
+    flex: 0 0 auto; padding: 8px 14px 8px 10px; border-radius: 16px 32px 16px 16px; gap: 9px;
+  }
+  .bk-step i { width: 28px; height: 28px; font-size: 10px; }
+  .bk-step-txt b { font-size: 12px; }
+  .bk-step-txt small { font-size: 10px; max-width: 150px; }
+  .bk-cap { font-size: 9.5px; letter-spacing: 0.14em; margin-bottom: 8px; }
+  .bk-right-head { padding-bottom: 10px; }
+  .bk-right-head b { font-size: 14px; }
+
+  /* шаг 1: чипы-карточки домиков — горизонтальная лента со снапом */
   .bk-cabins {
     display: flex; flex-wrap: nowrap;
     overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -293,10 +317,12 @@ body[data-page] { -webkit-tap-highlight-color: transparent; }
   .bk-cabin {
     flex: 0 0 auto; scroll-snap-align: start;
     white-space: nowrap;
-    padding: 12px 18px; border-radius: 20px 36px 20px 20px;
+    padding: 8px 16px 8px 8px; border-radius: 18px 36px 18px 18px;
+    gap: 9px;
   }
+  .bk-cabin img { width: 40px; height: 40px; border-radius: 13px 20px 13px 13px; }
   .bk-cabin b { font-size: 13px; }
-  .bk-cabin span { font-size: 11px; }
+  .bk-cabin span { font-size: 10.5px; }
 
   /* шаг 2: календарь — один месяц на всю ширину, дни крупнее */
   .bk-months { grid-template-columns: 1fr; gap: 14px; }

@@ -13,6 +13,15 @@
   const bkName = el('bkName'), bkPhone = el('bkPhone');
   const bkNights = el('bkNights'), bkRate = el('bkRate'), bkSum = el('bkSum');
   const bkSubmit = el('bkSubmit'), bkMsg = el('bkMsg');
+  const bkSteps = el('bkSteps');
+  const bkStepName = el('bkStepName');
+
+  const MONTHS_SHORT = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  const shortDate = (s) => {
+    if (!s) return '';
+    const [y, m, d] = s.split('-').map(Number);
+    return `${d} ${MONTHS_SHORT[m - 1]}`;
+  };
 
   const fmtRub = (n) => n.toLocaleString('ru-RU') + ' ₽';
   const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -53,10 +62,13 @@
     if (bkCabins) {
       bkCabins.innerHTML = cabins.map((c) => `
         <button type="button" class="bk-cabin glass${c.id === state.cabinId ? ' is-on' : ''}" data-id="${c.id}">
-          <b>${c.name.replace(/^Барн\s*/, '')}</b><span>${fmtRub(c.price_per_night)} / ночь</span>
+          <img src="${String(c.image_url || '').replace(/^\//, '')}" alt="" loading="lazy">
+          <b>${c.name.replace(/^Барн\s*/, '')}</b>
+          <span>${fmtRub(c.price_per_night)} / ночь · до ${c.capacity} чел.</span>
         </button>`).join('');
     }
     updateCabinDependent();
+    updateSteps();
   }
 
   async function loadBusy() {
@@ -102,6 +114,62 @@
     state.checkIn = state.checkOut = null;
     updateCabinDependent();
     loadBusy();
+  });
+
+  // ---------- шаги конструктора 01-Домик → 02-Даты → 03-Гости ----------
+  function updateSteps() {
+    if (!bkSteps) return;
+    const c = state.cabins.find((x) => x.id === state.cabinId);
+    const cabinEl = el('bkStepCabin');
+    if (c && cabinEl) cabinEl.textContent = `${c.name.replace(/^Барн\s*/, '')} · ${fmtRub(c.price_per_night)}/ночь`;
+
+    const s1 = bkSteps.querySelector('[data-step="1"]');
+    const s2 = bkSteps.querySelector('[data-step="2"]');
+    const s3 = bkSteps.querySelector('[data-step="3"]');
+    if (s1) s1.classList.add('is-done');
+
+    const both = !!(state.checkIn && state.checkOut);
+    if (s2) s2.classList.toggle('is-done', both);
+    if (s2) s2.classList.toggle('is-on', !!state.checkIn && !state.checkOut);
+    const dEl = el('bkStepDates');
+    if (dEl) {
+      dEl.textContent = both
+        ? `${shortDate(state.checkIn)} → ${shortDate(state.checkOut)}`
+        : (state.checkIn ? `заезд ${shortDate(state.checkIn)} — выберите выезд` : 'выберите заезд и выезд');
+    }
+
+    const guests = Number(bkGuests.value) || 0;
+    const formOk = bkName.value.trim().length >= 2 && /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(bkPhone.value.trim());
+    if (s3) s3.classList.toggle('is-on', both);
+    if (s3) s3.classList.toggle('is-done', both && formOk);
+    const gEl = el('bkStepGuests');
+    if (gEl) gEl.textContent = both
+      ? `${guests} ${plural(guests, ['гость', 'гостя', 'гостей'])} · ${bkName.value.trim() || 'укажите имя'}`
+      : 'кто едет';
+
+    if (bkStepName) {
+      bkStepName.textContent = c
+        ? `${c.name.replace(/^Барн\s*/, '')} · ${both ? shortDate(state.checkIn) + ' → ' + shortDate(state.checkOut) : 'даты не выбраны'}`
+        : 'заполните — и бронь ваша';
+    }
+  }
+
+  // клик по шагу — плавный переход к нужной части конструктора
+  if (bkSteps) bkSteps.addEventListener('click', (e) => {
+    const st = e.target.closest('.bk-step');
+    if (!st) return;
+    const step = st.dataset.step;
+    if (step === '1') bkCabins.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (step === '2') bkMonths.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (step === '3') {
+      if (!state.checkIn || !state.checkOut) {
+        showMsg('err', 'Сначала выберите даты заезда и выезда.', 3200);
+        bkMonths.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      bkName.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => bkName.focus({ preventScroll: true }), 450);
+    }
   });
 
   // ---------- календарь ----------
@@ -239,6 +307,7 @@
       bkSum.textContent = '—';
     }
     // событие для мобильного «app-режима» бронирования (sticky-бар + bottom-sheet)
+    updateSteps();
     document.dispatchEvent(new CustomEvent('bk-update', { detail: {
       cabinId: state.cabinId,
       cabinName: c.name.replace(/^Барн\s*/, ''),
@@ -266,6 +335,9 @@
     });
   }
   maskPhone(bkPhone);
+  bkName.addEventListener('input', updateSteps);
+  bkPhone.addEventListener('input', updateSteps);
+  bkGuests.addEventListener('change', updateSteps);
 
   // ---------- отправка ----------
   function showMsg(type, text, hideAfter) {

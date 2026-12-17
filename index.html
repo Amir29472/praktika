@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Barn Terskol — новый формат горного отдыха</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/landing.css">
 <link rel="stylesheet" href="css/desktop.css">
@@ -16,25 +17,36 @@
 </head>
 <body data-page="home">
 
-<!-- ============ NAV ============ -->
-<nav class="nav glass grain">
+<!-- ============ NAV — полноширинный бар ============ -->
+<nav class="nav" id="siteNav">
   <a class="brand" href="/">
-    <svg viewBox="0 0 40 40" fill="none">
-      <path d="M4 32 L16 10 L23 22 L27 15 L36 32 Z" stroke="#F5A94B" stroke-width="2" fill="rgba(245,169,75,.12)" stroke-linejoin="round"/>
-      <circle cx="30" cy="9" r="3.2" stroke="#A8C8E8" stroke-width="1.6"/>
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="btG-nav" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFC470"/><stop offset="1" stop-color="#E8912F"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="rgba(245,169,75,0.08)" stroke="url(#btG-nav)" stroke-width="1.7"/>
+      <path d="M7 33.5 L15.5 19.5 L21 29 L26.5 21.5 L41 33.5" stroke="#A8C8E8" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>
+      <path d="M13.5 34 L24 13.5 L34.5 34 Z" fill="url(#btG-nav)"/>
+      <path d="M21.4 34 v-5.9 a2.6 2.6 0 0 1 5.2 0 V34 Z" fill="#0B0F1A"/>
+      <rect x="22.6" y="29.4" width="2.8" height="2.4" rx="0.7" fill="#FFD9A0"/>
+      <path d="M37.2 8.2 l0.9 2.1 2.1 0.9 -2.1 0.9 -0.9 2.1 -0.9 -2.1 -2.1 -0.9 2.1 -0.9 z" fill="#A8C8E8"/>
     </svg>
     <span class="brand-name">BARN TERSKOL<small>ПРИЭЛЬБРУСЬЕ</small></span>
   </a>
-  <div class="nav-links">
-    <a href="#cabins">Домики</a>
-    <a href="#terskol">Терскол</a>
-    <a href="#services">Услуги</a>
-    <a href="#booking">Бронирование</a>
-    <a href="#contact">Контакты</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#cabins" data-spy="cabins"><i>01</i>Домики</a>
+    <a href="#terskol" data-spy="terskol"><i>02</i>Терскол</a>
+    <a href="#services" data-spy="services"><i>03</i>Услуги</a>
+    <a href="#booking" data-spy="booking"><i>04</i>Бронирование</a>
+    <a href="#contact" data-spy="contact"><i>05</i>Контакты</a>
   </div>
-  <a class="nav-phone" href="tel:+79998891501">+7 999 889-15-01</a>
-  <a class="nav-cta" href="#booking">Забронировать</a>
-  <button class="nav-burger" id="navBurger" aria-label="Меню" aria-expanded="false" type="button"><i></i><i></i><i></i></button>
+  <div class="nav-side">
+    <a class="nav-phone" href="tel:+79998891501">+7 999 889-15-01</a>
+    <a class="nav-cta" href="#booking">Забронировать</a>
+    <button class="nav-burger" id="navBurger" aria-label="Меню" aria-expanded="false" type="button"><i></i><i></i><i></i></button>
+  </div>
 </nav>
 
 <!-- мобильное меню (открывается бургером) -->
@@ -181,52 +193,79 @@
 
 <hr class="metal-line">
 
-<!-- ============ BOOKING ============ -->
+<!-- ============ BOOKING — конструктор заезда ============ -->
 <section class="section booking grain" id="booking">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="reveal"><span class="kicker">Онлайн-бронь</span>Горы уже ждут вас</h2>
-      <p class="reveal" style="--d:.15s">Выберите барн — календарь сразу покажет занятые и свободные даты. Отметьте заезд и выезд, остальное посчитается само.</p>
+      <h2 class="reveal"><span class="kicker">Онлайн-бронь</span>Соберите свой заезд</h2>
+      <p class="reveal" style="--d:.15s">Три шага: домик, даты, гости. Календарь сразу показывает занятые ночи, а итог считается сам — без звонков и ожидания.</p>
     </div>
 
-    <div class="bk-stage">
-      <div class="bk-left glass reveal">
-        <div class="bk-cabins" id="bkCabins"></div>
-        <div class="bk-cal-nav">
-          <button type="button" class="bk-arrow" id="bkPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <div class="bk-months" id="bkMonths"></div>
-          <button type="button" class="bk-arrow" id="bkNext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-        <div class="bk-legend">
-          <span class="lg lg-free"><i></i>свободно</span>
-          <span class="lg lg-busy"><i></i>занято</span>
-          <span class="lg lg-sel"><i></i>ваши даты</span>
-        </div>
+    <div class="bk-wizard glass grain reveal">
+
+      <!-- шаги конструктора -->
+      <div class="bk-steps" id="bkSteps" aria-label="Шаги бронирования">
+        <button type="button" class="bk-step is-done" data-step="1">
+          <i>01</i>
+          <span class="bk-step-txt"><b>Домик</b><small id="bkStepCabin">—</small></span>
+        </button>
+        <span class="bk-step-line" aria-hidden="true"></span>
+        <button type="button" class="bk-step" data-step="2">
+          <i>02</i>
+          <span class="bk-step-txt"><b>Даты</b><small id="bkStepDates">выберите заезд и выезд</small></span>
+        </button>
+        <span class="bk-step-line" aria-hidden="true"></span>
+        <button type="button" class="bk-step" data-step="3">
+          <i>03</i>
+          <span class="bk-step-txt"><b>Гости</b><small id="bkStepGuests">кто едет</small></span>
+        </button>
       </div>
 
-      <div class="bk-right glass reveal" style="--d:.15s">
-        <div class="bk-row2">
-          <label class="bk-field"><span>Заезд</span><output id="bkIn">—</output></label>
-          <label class="bk-field"><span>Выезд</span><output id="bkOut">—</output></label>
+      <div class="bk-stage">
+        <div class="bk-left">
+          <span class="bk-cap">Шаг 01 · выберите барн — карточка подсветится</span>
+          <div class="bk-cabins" id="bkCabins"></div>
+          <span class="bk-cap">Шаг 02 · свободные ночи подсвечены, кликните заезд и выезд</span>
+          <div class="bk-cal-nav">
+            <button type="button" class="bk-arrow" id="bkPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="bk-months" id="bkMonths"></div>
+            <button type="button" class="bk-arrow" id="bkNext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="bk-legend">
+            <span class="lg lg-free"><i></i>свободно</span>
+            <span class="lg lg-busy"><i></i>занято</span>
+            <span class="lg lg-sel"><i></i>ваши даты</span>
+          </div>
         </div>
-        <label class="bk-field"><span>Гостей</span>
-          <select id="bkGuests"></select>
-        </label>
-        <label class="bk-field"><span>Имя</span>
-          <input id="bkName" type="text" autocomplete="name" placeholder="Аслан">
-        </label>
-        <label class="bk-field"><span>Телефон</span>
-          <input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (999) 123-45-67">
-        </label>
-        <div class="bk-total">
-          <div><span id="bkNights">0 ночей</span> × <span id="bkRate">—</span></div>
-          <b id="bkSum">—</b>
+
+        <div class="bk-right">
+          <div class="bk-right-head">
+            <b>Ваш заезд</b>
+            <span id="bkStepName">заполните — и бронь ваша</span>
+          </div>
+          <div class="bk-row2">
+            <label class="bk-field"><span>Заезд</span><output id="bkIn">—</output></label>
+            <label class="bk-field"><span>Выезд</span><output id="bkOut">—</output></label>
+          </div>
+          <label class="bk-field"><span>Гостей</span>
+            <select id="bkGuests"></select>
+          </label>
+          <label class="bk-field"><span>Имя</span>
+            <input id="bkName" type="text" autocomplete="name" placeholder="Аслан">
+          </label>
+          <label class="bk-field"><span>Телефон</span>
+            <input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (999) 123-45-67">
+          </label>
+          <div class="bk-total">
+            <div><span id="bkNights">0 ночей</span> × <span id="bkRate">—</span></div>
+            <b id="bkSum">—</b>
+          </div>
+          <button class="cta-oval bk-submit" id="bkSubmit" type="button">Забронировать
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="bk-hint">Заезд с 14:00, выезд до 12:00 · минимум 2 ночи. Подтверждение придёт по телефону или в Telegram.</p>
+          <div class="bk-msg" id="bkMsg" hidden></div>
         </div>
-        <button class="cta-oval bk-submit" id="bkSubmit" type="button">Забронировать
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-        <p class="bk-hint">Заезд с 14:00, выезд до 12:00 · минимум 2 ночи. Подтверждение придёт по телефону или в Telegram.</p>
-        <div class="bk-msg" id="bkMsg" hidden></div>
       </div>
     </div>
   </div>
@@ -253,9 +292,18 @@
   <div class="wrap">
     <div class="foot-grid">
       <a class="brand" href="#top">
-        <svg viewBox="0 0 40 40" fill="none">
-          <path d="M4 32 L16 10 L23 22 L27 15 L36 32 Z" stroke="#F5A94B" stroke-width="2" fill="rgba(245,169,75,.12)" stroke-linejoin="round"/>
-          <circle cx="30" cy="9" r="3.2" stroke="#A8C8E8" stroke-width="1.6"/>
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="btG-foot" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFC470"/><stop offset="1" stop-color="#E8912F"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="rgba(245,169,75,0.08)" stroke="url(#btG-foot)" stroke-width="1.7"/>
+          <path d="M7 33.5 L15.5 19.5 L21 29 L26.5 21.5 L41 33.5" stroke="#A8C8E8" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>
+          <path d="M13.5 34 L24 13.5 L34.5 34 Z" fill="url(#btG-foot)"/>
+          <path d="M21.4 34 v-5.9 a2.6 2.6 0 0 1 5.2 0 V34 Z" fill="#0B0F1A"/>
+          <rect x="22.6" y="29.4" width="2.8" height="2.4" rx="0.7" fill="#FFD9A0"/>
+          <path d="M37.2 8.2 l0.9 2.1 2.1 0.9 -2.1 0.9 -0.9 2.1 -0.9 -2.1 -2.1 -0.9 2.1 -0.9 z" fill="#A8C8E8"/>
         </svg>
         <span class="brand-name">BARN TERSKOL<small>ПРИЭЛЬБРУСЬЕ</small></span>
       </a>

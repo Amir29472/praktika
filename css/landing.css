@@ -88,26 +88,49 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.12; }
 }
 
 /* ============================================================
-   NAV — стеклянная капсула
+   NAV — полноширинный бар: прозрачный над hero, стеклеет при скролле
    ============================================================ */
+section[id], header[id], footer[id] { scroll-margin-top: 84px; }
 .nav {
-  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-  z-index: 100; width: min(1180px, calc(100% - 32px));
-  display: flex; align-items: center; gap: 26px;
-  padding: 10px 12px 10px 22px; border-radius: var(--r-capsule);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; gap: 18px;
+  height: 72px; padding: 0 clamp(20px, 4vw, 52px);
+  background: linear-gradient(180deg, rgba(7, 11, 20, 0.55), rgba(7, 11, 20, 0) 88%);
+  border-bottom: 1px solid transparent;
+  background-clip: padding-box; -webkit-background-clip: padding-box;
+  transition: background 0.4s, height 0.3s, box-shadow 0.4s, border-color 0.4s;
+}
+.nav.is-scrolled {
+  height: 62px;
+  background: rgba(7, 11, 20, 0.76);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
 }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
-.brand svg { width: 34px; height: 34px; }
-.brand-name { font-family: var(--f-head); font-weight: 700; font-size: 15px; letter-spacing: 0.14em; }
-.brand-name small { display: block; font-family: var(--f-body); font-weight: 300; font-size: 9.5px; letter-spacing: 0.34em; color: var(--ice); }
-.nav-links { display: flex; gap: 24px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; }
-.nav-links a { opacity: 0.78; transition: 0.25s; }
-.nav-links a:hover { opacity: 1; color: var(--amber-hot); }
-.nav-phone { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.brand svg { width: 40px; height: 40px; filter: drop-shadow(0 0 14px rgba(245, 169, 75, 0.32)); transition: transform 0.35s; }
+.brand:hover svg { transform: rotate(-4deg) scale(1.05); }
+.brand-name { font-family: var(--f-head); font-weight: 700; font-size: 15.5px; letter-spacing: 0.16em; white-space: nowrap; }
+.brand-name small { display: block; font-family: var(--f-body); font-weight: 300; font-size: 9px; letter-spacing: 0.42em; color: var(--ice); margin-top: 2px; }
+.nav-links { display: flex; gap: clamp(14px, 2vw, 32px); font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.nav-links a { position: relative; padding: 6px 0; opacity: 0.72; transition: opacity 0.25s, color 0.25s; white-space: nowrap; }
+.nav-links a i { font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--amber-hot); margin-right: 7px; }
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-hot));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.nav-links a:hover, .nav-links a.is-active { opacity: 1; color: var(--amber-hot); }
+.nav-links a:hover::after, .nav-links a.is-active::after { transform: scaleX(1); }
+.nav-side { display: flex; align-items: center; gap: 16px; }
+.nav-phone { font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0.82; transition: 0.25s; }
+.nav-phone:hover { opacity: 1; color: var(--amber-hot); }
 .nav-cta {
   padding: 12px 26px; border-radius: var(--r-capsule); font-size: 13px; font-weight: 800;
   color: #241300; background: linear-gradient(100deg, var(--amber), var(--amber-hot));
-  box-shadow: 0 0 22px rgba(245, 169, 75, 0.35); transition: 0.3s;
+  box-shadow: 0 0 22px rgba(245, 169, 75, 0.35); transition: 0.3s; white-space: nowrap;
 }
 .nav-cta:hover { box-shadow: var(--shadow-amber); transform: translateY(-1px); }
 
@@ -426,16 +449,66 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.12; }
    BOOKING — календарь занятости + форма брони
    ============================================================ */
 .booking { background: linear-gradient(180deg, var(--ink), #0B1322 55%, var(--ink)); }
-.bk-stage { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; align-items: start; }
-.bk-left { border-radius: 44px 90px 44px 44px; padding: 34px 36px 30px; }
-.bk-cabins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+
+/* панель-конструктор */
+.bk-wizard {
+  border-radius: 44px 100px 44px 44px;
+  padding: clamp(22px, 3vw, 42px);
+}
+
+/* шаги 01 → 02 → 03 */
+.bk-steps {
+  display: flex; align-items: stretch; gap: 14px;
+  padding-bottom: 26px; margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.bk-step {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 11px 20px 11px 13px; border-radius: 22px 50px 22px 22px;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--f-body); cursor: pointer; transition: 0.3s;
+}
+.bk-step i {
+  font-style: normal; font-family: var(--f-head); font-weight: 700; font-size: 11.5px;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--ice); border: 1.5px solid rgba(168, 200, 232, 0.45); flex-shrink: 0; transition: 0.3s;
+}
+.bk-step-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.bk-step-txt b { font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em; color: rgba(246, 247, 249, 0.82); white-space: nowrap; }
+.bk-step-txt small { font-size: 11px; color: rgba(246, 247, 249, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.bk-step-line { flex: 1; border-top: 1.5px dashed rgba(168, 200, 232, 0.28); align-self: center; min-width: 10px; }
+.bk-step:hover { border-color: rgba(245, 169, 75, 0.45); transform: translateY(-2px); }
+.bk-step.is-done { border-color: rgba(245, 169, 75, 0.55); background: rgba(245, 169, 75, 0.08); }
+.bk-step.is-done i {
+  background: linear-gradient(120deg, var(--amber), var(--amber-hot));
+  color: #2A1600; border-color: transparent;
+  box-shadow: 0 0 16px rgba(245, 169, 75, 0.4);
+}
+.bk-step.is-done .bk-step-txt small { color: var(--amber-hot); }
+.bk-step.is-on { border-color: rgba(245, 169, 75, 0.5); box-shadow: 0 0 22px rgba(245, 169, 75, 0.2); }
+
+/* сцена: слева выбор и календарь, справа «чек» брони */
+.bk-stage { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+.bk-left {
+  border-radius: 36px 76px 36px 36px; padding: 26px 28px 24px;
+  background: rgba(255, 255, 255, 0.032); border: 1px solid rgba(255, 255, 255, 0.13);
+}
+.bk-cap {
+  display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(168, 200, 232, 0.62); margin: 0 0 10px 2px;
+}
+.bk-cabins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .bk-cabin {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  padding: 12px 20px; border-radius: 24px 44px 24px 24px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 20px 9px 9px; border-radius: 20px 44px 20px 20px;
   font-family: var(--f-body); cursor: pointer; transition: 0.28s;
 }
-.bk-cabin b { font-size: 14px; font-weight: 800; }
-.bk-cabin span { font-size: 11.5px; color: rgba(246, 247, 249, 0.65); }
+.bk-cabin img {
+  width: 46px; height: 46px; border-radius: 15px 24px 15px 15px;
+  object-fit: cover; flex-shrink: 0; background: rgba(255,255,255,0.06);
+}
+.bk-cabin b { font-size: 14px; font-weight: 800; display: block; }
+.bk-cabin span { font-size: 11.5px; color: rgba(246, 247, 249, 0.65); display: block; }
 .bk-cabin:hover { transform: translateY(-2px); }
 .bk-cabin.is-on {
   background: rgba(245, 169, 75, 0.14);
@@ -485,7 +558,20 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.12; }
 .lg-busy i { background: rgba(255, 82, 82, 0.20); border: 1px solid rgba(255, 82, 82, 0.4); }
 .lg-sel i { background: linear-gradient(120deg, var(--amber), var(--amber-hot)); }
 
-.bk-right { border-radius: 44px; padding: 34px 36px 30px; display: flex; flex-direction: column; gap: 18px; }
+.bk-right {
+  border-radius: 36px; padding: 26px 28px 26px; display: flex; flex-direction: column; gap: 16px;
+  background: rgba(255, 255, 255, 0.032); border: 1px solid rgba(255, 255, 255, 0.13);
+}
+.bk-right-head {
+  display: flex; flex-direction: column; gap: 3px;
+  padding-bottom: 14px; margin-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.bk-right-head b {
+  font-family: var(--f-head); font-weight: 700; font-size: 16px;
+  letter-spacing: 0.05em; color: var(--amber-hot); text-transform: uppercase;
+}
+.bk-right-head span { font-size: 11.5px; color: rgba(246, 247, 249, 0.55); }
 .bk-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .bk-field { display: flex; flex-direction: column; gap: 8px; }
 .bk-field > span { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(168, 200, 232, 0.75); }
@@ -501,11 +587,15 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.12; }
 .bk-field input:focus, .bk-field select:focus { border-color: rgba(245, 169, 75, 0.60); box-shadow: 0 0 0 3px rgba(245, 169, 75, 0.15); }
 .bk-total {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 18px 22px; border-radius: 22px 50px 22px 22px;
-  background: rgba(245, 169, 75, 0.07); border: 1px solid rgba(245, 169, 75, 0.30);
+  padding: 20px 24px; border-radius: 24px 54px 24px 24px;
+  background: linear-gradient(120deg, rgba(245, 169, 75, 0.13), rgba(245, 169, 75, 0.04));
+  border: 1px solid rgba(245, 169, 75, 0.4);
 }
 .bk-total div { font-size: 13.5px; color: rgba(246, 247, 249, 0.75); }
-.bk-total b { font-family: var(--f-head); font-weight: 700; font-size: 21px; color: var(--amber-hot); white-space: nowrap; }
+.bk-total b {
+  font-family: var(--f-head); font-weight: 700; font-size: 25px; color: var(--amber-hot); white-space: nowrap;
+  text-shadow: 0 0 26px rgba(245, 169, 75, 0.3);
+}
 .bk-submit { width: 100%; justify-content: center; padding: 21px 40px; font-size: 14.5px; }
 .bk-submit:disabled { opacity: 0.55; cursor: wait; }
 .bk-hint { font-size: 11.5px; line-height: 1.7; color: rgba(246, 247, 249, 0.5); }
