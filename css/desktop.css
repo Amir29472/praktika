@@ -17,13 +17,13 @@
    1. УЗКИЕ ОКНА И НЕБОЛЬШИЕ НОУТБУКИ: 761–1199px
    ============================================================ */
 @media (min-width: 761px) and (max-width: 1199px) {
-  /* навигация-дека компактнее */
-  .nav { height: 58px; padding: 0 8px 0 14px; border-radius: 18px; }
+  /* навигация-панель компактнее */
+  .nav { height: 58px; }
   .brand svg { width: 32px; height: 32px; }
   .brand-name { font-size: 13px; }
   .brand-name small { font-size: 8px; letter-spacing: 0.3em; }
-  .nav-links { padding: 4px; }
-  .nav-links a { padding: 7px 11px; font-size: 10.5px; }
+  .nav-links { gap: 18px; }
+  .nav-links a { font-size: 10.5px; }
   .nav-phone { padding: 8px 12px; font-size: 11.5px; }
   .nav-cta { padding: 9px 16px; font-size: 11.5px; }
 
@@ -47,10 +47,12 @@
   .cabin-card:nth-child(even) { margin-top: 0; }
   .cabin-photo { height: 360px; }
 
-  /* альпийский бенто: 2 колонки, фото-якорь на всю ширину ряда */
-  .adv-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .adv-photo { grid-column: span 2; grid-row: auto; min-height: 280px; }
-  .adv-cta { grid-column: span 2; padding: 26px 28px; }
+  /* «база лагеря»: панель сверху, карточки ниже в 2 колонки */
+  .adv-layout { gap: 18px; }
+  .adv-side { gap: 14px; }
+  .adv-cards { gap: 16px; }
+  .adv-photo { min-height: 230px; }
+  .adv-cta { padding: 22px 26px; }
 
   /* панорама Терскола */
   .ts-plate { padding: 44px 48px 40px; margin-left: 2%; }
@@ -87,12 +89,13 @@
    2. КЛАССИЧЕСКИЕ НОУТБУКИ: 1200–1439px (1280×720, 1366×768, 1440×900)
    ============================================================ */
 @media (min-width: 1200px) and (max-width: 1439px) {
-  .nav { height: 62px; padding: 0 8px 0 16px; }
-  .nav-links a { padding: 7px 13px; font-size: 11px; }
+  .nav { height: 62px; }
+  .nav-links { gap: 24px; }
+  .nav-links a { font-size: 11px; }
   .nav-phone { padding: 9px 13px; font-size: 12px; }
   .nav-cta { padding: 10px 20px; font-size: 12px; }
-  /* альпийский бенто: 3 колонки */
-  .adv-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  /* «база лагеря»: компактнее на классических ноутбуках */
+  .adv-cards { gap: 18px; }
   .hero-inner { padding: 160px 28px 110px; }
   .hero-title { font-size: clamp(42px, 6vw, 88px); }
   .hero-sub { margin-left: 160px; }
@@ -135,7 +138,7 @@
   .ts-counter b { font-size: 34px; }
   .ts-counter span { font-size: 13px; }
 
-  .adv-grid, .exp-grid { gap: 26px; }
+  .adv-cards, .exp-grid { gap: 26px; }
   .adv-card { padding: 34px 34px 30px; }
   .adv-card h3 { font-size: 21px; }
   .adv-card p { font-size: 14.5px; }
@@ -147,7 +150,8 @@
 
   /* дека навигации чуть выше */
   .nav { height: 66px; }
-  .nav-links a { font-size: 12.5px; padding: 8px 16px; }
+  .nav-links { gap: 32px; }
+  .nav-links a { font-size: 12.5px; }
   .nav-phone { font-size: 13px; }
   .nav-cta { font-size: 13px; }
 
@@ -193,13 +197,13 @@
    4. БОЛЬШИЕ МОНИТОРЫ: 1920–2399px (FullHD 100%, QHD 125%)
    ============================================================ */
 @media (min-width: 1920px) {
+  /* дека навигации крупнее */
+  .nav { height: 72px; }
   .brand svg { width: 44px; height: 44px; }
   .brand-name { font-size: 16.5px; }
   .brand-name small { font-size: 10.5px; }
-  /* дека навигации крупнее */
-  .nav { height: 72px; padding: 0 12px 0 24px; border-radius: 26px; }
-  .nav-links { padding: 6px; }
-  .nav-links a { font-size: 14px; padding: 10px 20px; }
+  .nav-links { gap: 40px; }
+  .nav-links a { font-size: 14px; }
   .nav-phone { font-size: 14.5px; padding: 12px 20px; }
   .nav-cta { padding: 13px 30px; font-size: 14px; }
 
@@ -243,13 +247,13 @@
   .ts-counter b small { font-size: 16px; }
   .ts-counter span { font-size: 13.5px; }
 
-  .adv-grid, .exp-grid { gap: 30px; }
+  .adv-cards, .exp-grid { gap: 30px; }
   .adv-card { padding: 40px 38px 36px; border-radius: 40px; }
   .adv-card h3 { font-size: 23px; margin: 24px 0 12px; }
   .adv-card p { font-size: 15.5px; }
   .adv-ico { width: 72px; height: 72px; }
   .adv-ico svg { width: 34px; height: 34px; }
-  .adv-photo { min-height: 380px; border-radius: 46px; }
+  .adv-photo { min-height: 300px; border-radius: 46px; }
   .adv-photo-cap { padding: 16px 30px 16px 24px; }
   .adv-photo-cap b { font-size: 28px; }
   .adv-photo-cap span { font-size: 14px; }
@@ -266,7 +270,7 @@
 
   .bk-stage { gap: 34px; }
   .bk-left, .bk-right { padding: 44px 46px 38px; border-radius: 50px 100px 50px 50px; }
-  .bk-cabin { padding: 10px 50px 10px 10px; gap: 14px; }
+  .bk-cabin { padding: 10px 50px 10px 10px; gap: 14px; border-radius: 20px; }
   .bk-cabin b { font-size: 15.5px; }
   .bk-day { font-size: 14px; border-radius: 13px; }
   .bk-grid { gap: 5px; }
@@ -286,7 +290,7 @@
   .bk-step-txt b { font-size: 16px; }
   .bk-step-txt small { font-size: 13px; max-width: 260px; }
   .bk-cabin { padding: 12px 52px 12px 12px; }
-  .bk-cabin img { width: 58px; height: 58px; }
+  .bk-cabin img { width: 58px; height: 58px; border-radius: 14px; }
   .bk-cabin b { font-size: 16px; }
   .bk-cabin span { font-size: 13px; }
   .bk-cabin::after { right: 16px; }
@@ -326,8 +330,9 @@
    ============================================================ */
 @media (min-width: 2400px) {
   /* дека ещё шире и выше */
-  .nav { height: 80px; padding: 0 14px 0 28px; }
-  .nav-links a { font-size: 16px; padding: 12px 24px; }
+  .nav { height: 80px; }
+  .nav-links { gap: 48px; }
+  .nav-links a { font-size: 16px; }
   .nav-phone { font-size: 16px; padding: 13px 24px; }
   .nav-cta { font-size: 15.5px; }
   .hero-title { font-size: clamp(60px, 4.4vw, 128px); }
@@ -368,7 +373,7 @@
    6. НИЗКИЕ ЭКРАНЫ НОУТБУКОВ (высота) — 1280×720, 1366×768, 1440×900
    ============================================================ */
 @media (min-width: 761px) and (max-height: 880px) {
-  .nav { top: 8px; }
+  .nav { top: 0; }
   .hero-inner { padding-top: 145px; padding-bottom: 80px; }
   .hero-title { font-size: clamp(38px, 5.4vw, 80px); margin: 26px 0 44px; }
   .hero-sub { margin-top: -22px; }

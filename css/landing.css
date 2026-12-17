@@ -88,33 +88,33 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.12; }
 }
 
 /* ============================================================
-   NAV v3 — «стеклянная дека»: плавающая капсула по центру,
-   чипы-разделы в стеклянной вставке, активный чип — янтарная пилюля,
-   снизу — янтарная линия прогресса чтения страницы.
+   NAV v4 — «альпийская линия»: цельная полноширинная панель,
+   прижатая к верху. Слева логотип, в центре — чистые текстовые
+   ссылки с янтарным подчёркиванием (активный раздел), справа —
+   телефон и CTA. Снизу — янтарная линия прогресса чтения.
    ============================================================ */
 section[id], header[id], footer[id] { scroll-margin-top: 100px; }
 .nav {
-  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  position: fixed; top: 0; left: 0; right: 0;
   z-index: 100;
-  width: min(var(--wrap, 1180px), calc(100% - 24px));
-  height: 64px; padding: 0 10px 0 16px;
+  height: 68px;
+  padding-left: max(24px, calc((100% - var(--wrap, 1180px)) / 2));
+  padding-right: max(24px, calc((100% - var(--wrap, 1180px)) / 2));
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-  border-radius: 22px;
-  background: rgba(10, 15, 26, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(7, 11, 20, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
   -webkit-backdrop-filter: blur(22px) saturate(1.35);
   backdrop-filter: blur(22px) saturate(1.35);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  transition: top 0.35s, height 0.35s, background 0.4s, box-shadow 0.4s, border-color 0.4s;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.30);
+  transition: height 0.35s, background 0.4s, box-shadow 0.4s, border-color 0.4s;
 }
 .nav.is-scrolled {
-  top: 8px; height: 58px;
-  background: rgba(8, 12, 22, 0.82);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  height: 60px;
+  background: rgba(6, 10, 18, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
 }
-/* янтарная линия прогресса чтения по нижней кромке деки */
+/* янтарная линия прогресса чтения по нижней кромке панели */
 .nav-progress {
   position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: linear-gradient(90deg, var(--amber), var(--amber-hot));
@@ -126,25 +126,27 @@ section[id], header[id], footer[id] { scroll-margin-top: 100px; }
 .brand:hover svg { transform: rotate(-4deg) scale(1.05); }
 .brand-name { font-family: var(--f-head); font-weight: 700; font-size: 15px; letter-spacing: 0.14em; white-space: nowrap; }
 .brand-name small { display: block; font-family: var(--f-body); font-weight: 300; font-size: 9px; letter-spacing: 0.4em; color: var(--ice); margin-top: 2px; }
-/* чипы-разделы в стеклянной вставке */
+/* разделы — чистый текст, янтарное подчёркивание на hover/активном */
 .nav-links {
-  justify-self: center; display: flex; align-items: center; gap: 2px;
-  padding: 5px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  justify-self: center; display: flex; align-items: center; gap: 32px;
 }
 .nav-links a {
-  padding: 8px 15px; border-radius: 999px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-  opacity: 0.74; transition: background 0.25s, color 0.25s, opacity 0.25s, box-shadow 0.25s;
+  position: relative; padding: 6px 2px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  opacity: 0.72; transition: opacity 0.25s, color 0.25s;
   white-space: nowrap;
 }
-.nav-links a:hover { opacity: 1; background: rgba(168, 200, 232, 0.14); color: var(--white); }
-.nav-links a.is-active {
-  opacity: 1; color: #241300;
-  background: linear-gradient(100deg, var(--amber), var(--amber-hot));
-  box-shadow: 0 0 16px rgba(245, 169, 75, 0.35);
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-hot));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
 }
+.nav-links a:hover { opacity: 1; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.is-active { opacity: 1; color: var(--amber-hot); }
+.nav-links a.is-active::after { transform: scaleX(1); }
 .nav-side { display: flex; align-items: center; gap: 8px; justify-self: end; }
 .nav-phone {
   display: inline-flex; align-items: center; gap: 8px;
@@ -361,13 +363,24 @@ section[id], header[id], footer[id] { scroll-margin-top: 100px; }
 .ts-counter span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.55; color: rgba(246, 247, 249, 0.68); }
 
 /* ============================================================
-   ADVANTAGES — «альпийский бенто»: фото-якорь слева на 2×2,
-   вокруг — читаемые карточки с иконками, внизу — янтарная CTA
+   ADVANTAGES — «база лагеря»: слева — панель-визитка (заголовок,
+   описание, фото с высотой, янтарная CTA), прилипает при скролле;
+   справа — 6 пронумерованных карточек в 2 колонки. Читать легко:
+   сначала «что это и почему», потом — по полочкам 01…06.
    ============================================================ */
 .adv { background: linear-gradient(180deg, var(--ink) 0%, #0A1220 50%, var(--ink) 100%); }
-.adv-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+.adv-layout {
+  display: grid; grid-template-columns: minmax(320px, 0.9fr) 1.5fr;
+  gap: 24px; align-items: start;
 }
+.adv-side { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 18px; }
+.adv-side-head .kicker {
+  font-family: var(--f-body); font-weight: 600; font-size: 12px; letter-spacing: 0.34em;
+  color: var(--amber-hot); text-transform: uppercase; display: block; margin-bottom: 14px;
+}
+.adv-side-head h2 { font-size: clamp(30px, 3vw, 46px); text-transform: uppercase; font-weight: 900; line-height: 1.1; }
+.adv-side-head p { margin-top: 16px; font-size: 15px; line-height: 1.75; color: rgba(246, 247, 249, 0.72); max-width: 400px; }
+.adv-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .adv-card {
   position: relative; padding: 28px 28px 26px; overflow: hidden;
   background:
@@ -405,10 +418,10 @@ section[id], header[id], footer[id] { scroll-margin-top: 100px; }
   position: absolute; right: 26px; top: 26px;
   font-family: var(--f-head); font-weight: 700; font-size: 15px; color: rgba(255, 255, 255, 0.26);
 }
-/* фото-якорь: занимает 2 колонки и 2 ряда, всегда слева */
+/* фото-визитка в левой панели */
 .adv-photo {
-  position: relative; grid-column: span 2; grid-row: span 2; overflow: hidden;
-  border-radius: 40px; min-height: 300px;
+  position: relative; overflow: hidden;
+  border-radius: 40px; min-height: 260px;
   border: 1px solid rgba(255, 255, 255, 0.20);
 }
 .adv-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
@@ -421,11 +434,10 @@ section[id], header[id], footer[id] { scroll-margin-top: 100px; }
 }
 .adv-photo-cap b { font-family: var(--f-head); font-weight: 700; font-size: 22px; color: var(--amber-hot); white-space: nowrap; }
 .adv-photo-cap span { font-size: 12.5px; color: rgba(246, 247, 249, 0.8); }
-/* янтарная CTA-плитка — широкая, в два столбца */
+/* янтарная CTA-плитка — в левой панели, на всю ширину */
 .adv-cta {
-  display: flex; flex-direction: column; justify-content: center; gap: 10px;
-  grid-column: span 2;
-  padding: 30px 34px; border-radius: 40px;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  padding: 26px 30px; border-radius: 40px;
   background: linear-gradient(115deg, rgba(245, 169, 75, 0.92) 0%, rgba(255, 196, 112, 0.62) 52%, rgba(245, 169, 75, 0.18) 100%);
   border: 1px solid rgba(255, 255, 255, 0.44);
   box-shadow: 0 0 42px rgba(245, 169, 75, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.45);
@@ -529,22 +541,25 @@ section[id], header[id], footer[id] { scroll-margin-top: 100px; }
   display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
   text-transform: uppercase; color: rgba(168, 200, 232, 0.62); margin: 0 0 10px 2px;
 }
-/* сетка 2×2 — карточки барнов крупными плитками */
+/* сетка 2×2 — четыре РАВНЫЕ плитки: фото слева, имя и цена в два
+   ряда справа, галочка-индикатор выбора. Ячейки строго одинаковые. */
 .bk-cabins {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px; margin-bottom: 26px;
+  grid-auto-rows: 1fr; gap: 12px; margin-bottom: 26px;
 }
 .bk-cabin {
-  position: relative; display: flex; align-items: center; gap: 13px;
-  padding: 10px 46px 10px 10px; border-radius: 20px 44px 20px 20px;
+  position: relative; width: 100%; min-width: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto; gap: 3px 14px; align-items: center;
+  padding: 12px 52px 12px 12px; border-radius: 18px;
   font-family: var(--f-body); cursor: pointer; transition: 0.28s; text-align: left;
 }
 .bk-cabin img {
-  width: 52px; height: 52px; border-radius: 15px 26px 15px 15px;
+  grid-row: 1 / span 2; width: 56px; height: 56px; border-radius: 13px;
   object-fit: cover; flex-shrink: 0; background: rgba(255,255,255,0.06);
 }
-.bk-cabin b { font-size: 14.5px; font-weight: 800; display: block; }
-.bk-cabin span { font-size: 12px; color: rgba(246, 247, 249, 0.65); display: block; }
+.bk-cabin b { grid-column: 2; font-size: 14.5px; font-weight: 800; display: block; }
+.bk-cabin span { grid-column: 2; font-size: 12px; color: rgba(246, 247, 249, 0.65); display: block; }
 .bk-cabin:hover { transform: translateY(-2px); }
 /* круглый индикатор выбора справа */
 .bk-cabin::after {
@@ -570,6 +585,9 @@ section[id], header[id], footer[id] { scroll-margin-top: 100px; }
   border-color: rgba(245, 169, 75, 0.60);
   box-shadow: 0 0 22px rgba(245, 169, 75, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+/* имя и цена — в одну строку каждая, чтобы плитки были одинаковыми */
+.bk-cabin b { white-space: nowrap; }
+.bk-cabin span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-cabin.is-on span { color: var(--amber-hot); }
 .bk-cabin.is-on b { color: var(--amber-hot); }
 .bk-cal-nav { display: flex; align-items: stretch; gap: 12px; }
@@ -854,8 +872,9 @@ a.cabin-card { display: block; color: inherit; cursor: pointer; }
 @media (max-width: 1080px) {
   .cabin-grid { grid-template-columns: repeat(2, 1fr); }
   .cabin-card:nth-child(even) { margin-top: 0; }
-  .adv-grid { grid-template-columns: repeat(2, 1fr); }
-  .adv-photo { grid-column: span 2; }
+  .adv-layout { grid-template-columns: 1fr; }
+  .adv-side { position: static; }
+  .adv-cards { gap: 16px; }
   .ts-plate { margin-left: 0; max-width: 92%; }
   .barn-cols { grid-template-columns: 1fr; }
   .barn-side { position: static; }
@@ -887,9 +906,10 @@ a.cabin-card { display: block; color: inherit; cursor: pointer; }
   .ts-counter b { font-size: 22px; }
 
   /* преимущества */
-  .adv-grid { grid-template-columns: 1fr; }
-  .adv-photo { grid-column: span 1; min-height: 210px; }
+  .adv-side { gap: 12px; }
+  .adv-photo { min-height: 200px; }
   .adv-card { padding: 26px 24px 24px; }
+  .adv-cta { padding: 22px 26px; }
 
   /* услуги и бронирование */
   .exp-grid { grid-template-columns: 1fr; }

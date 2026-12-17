@@ -223,35 +223,23 @@ body[data-page] { -webkit-tap-highlight-color: transparent; }
   .ts-counter b { font-size: 19px; }
   .ts-counter span { font-size: 10.5px; margin-top: 5px; }
 
-  /* ---------- ПРЕИМУЩЕСТВА: свайп-карусель карточек ---------- */
-  .adv-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    contain: inline-size;
-    -webkit-overflow-scrolling: touch;
-    gap: 14px;
-    margin: 0 -16px;
-    padding: 4px 16px 6px;
-    scrollbar-width: none;
-  }
-  .adv-grid::-webkit-scrollbar { display: none; }
-  .adv-grid > * {
-    flex: 0 0 min(400px, 86%);
-    scroll-snap-align: center;
-    margin: 0;
-  }
+  /* ---------- ПРЕИМУЩЕСТВА: панель-визитка сверху, карточки списком ---------- */
+  .adv-layout { display: flex; flex-direction: column; gap: 14px; }
+  .adv-side { position: static; display: flex; flex-direction: column; gap: 12px; }
+  .adv-side-head .kicker { font-size: 10.5px; letter-spacing: 0.26em; margin-bottom: 10px; }
+  .adv-side-head p { margin-top: 12px; font-size: 13.5px; }
+  .adv-cards { display: flex; flex-direction: column; gap: 14px; }
   .adv-card { padding: 26px 22px 24px; border-radius: 34px 60px 36px 60px; min-height: 210px; }
   .adv-card h3 { font-size: 17px; margin: 16px 0 8px; }
   .adv-card p { font-size: 13.5px; line-height: 1.65; }
   .adv-card .idx { top: 26px; right: 22px; }
   .adv-ico { width: 54px; height: 54px; }
   .adv-ico svg { width: 24px; height: 24px; }
-  .adv-photo { min-height: 280px; border-radius: 60px 40px 64px 40px; }
+  .adv-photo { min-height: 240px; border-radius: 60px 40px 64px 40px; }
   .adv-photo-cap { left: 12px; bottom: 12px; padding: 10px 16px 10px 14px; gap: 9px; }
   .adv-photo-cap b { font-size: 17px; }
   .adv-photo-cap span { font-size: 11px; }
-  .adv-cta { padding: 26px 22px; border-radius: 40px 70px 44px 60px; }
+  .adv-cta { padding: 24px 22px; border-radius: 40px 70px 44px 60px; }
   .adv-cta b { font-size: 18px; }
 
   /* ---------- УСЛУГИ: свайп-карусель впечатлений ---------- */
