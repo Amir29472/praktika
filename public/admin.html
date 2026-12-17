@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070B14">
 <title>Barn Terskol — Админ-панель</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/admin.css">
 <link rel="stylesheet" href="/css/desktop.css">
@@ -16,9 +17,18 @@
 <!-- ============ ЭКРАН ВХОДА ============ -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card glass grain">
-    <svg class="login-logo" viewBox="0 0 40 40" fill="none">
-      <path d="M4 32 L16 10 L23 22 L27 15 L36 32 Z" stroke="#F5A94B" stroke-width="2" fill="rgba(245,169,75,.12)" stroke-linejoin="round"/>
-      <circle cx="30" cy="9" r="3.2" stroke="#A8C8E8" stroke-width="1.6"/>
+    <svg class="login-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="btG-login" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFC470"/><stop offset="1" stop-color="#E8912F"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="rgba(245,169,75,0.08)" stroke="url(#btG-login)" stroke-width="1.7"/>
+      <path d="M7 33.5 L15.5 19.5 L21 29 L26.5 21.5 L41 33.5" stroke="#A8C8E8" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>
+      <path d="M13.5 34 L24 13.5 L34.5 34 Z" fill="url(#btG-login)"/>
+      <path d="M21.4 34 v-5.9 a2.6 2.6 0 0 1 5.2 0 V34 Z" fill="#0B0F1A"/>
+      <rect x="22.6" y="29.4" width="2.8" height="2.4" rx="0.7" fill="#FFD9A0"/>
+      <path d="M37.2 8.2 l0.9 2.1 2.1 0.9 -2.1 0.9 -0.9 2.1 -0.9 -2.1 -2.1 -0.9 2.1 -0.9 z" fill="#A8C8E8"/>
     </svg>
     <h1>Админ-панель<small>Barn Terskol</small></h1>
     <label class="ad-field"><span>Пароль</span>
@@ -34,9 +44,18 @@
 <div class="app" id="app" hidden>
   <header class="ad-top glass">
     <div class="ad-brand">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M4 32 L16 10 L23 22 L27 15 L36 32 Z" stroke="#F5A94B" stroke-width="2" fill="rgba(245,169,75,.12)" stroke-linejoin="round"/>
-        <circle cx="30" cy="9" r="3.2" stroke="#A8C8E8" stroke-width="1.6"/>
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="btG-admin" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFC470"/><stop offset="1" stop-color="#E8912F"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="rgba(245,169,75,0.08)" stroke="url(#btG-admin)" stroke-width="1.7"/>
+        <path d="M7 33.5 L15.5 19.5 L21 29 L26.5 21.5 L41 33.5" stroke="#A8C8E8" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>
+        <path d="M13.5 34 L24 13.5 L34.5 34 Z" fill="url(#btG-admin)"/>
+        <path d="M21.4 34 v-5.9 a2.6 2.6 0 0 1 5.2 0 V34 Z" fill="#0B0F1A"/>
+        <rect x="22.6" y="29.4" width="2.8" height="2.4" rx="0.7" fill="#FFD9A0"/>
+        <path d="M37.2 8.2 l0.9 2.1 2.1 0.9 -2.1 0.9 -0.9 2.1 -0.9 -2.1 -2.1 -0.9 2.1 -0.9 z" fill="#A8C8E8"/>
       </svg>
       <b>BARN TERSKOL<small>АДМИНКА</small></b>
     </div>

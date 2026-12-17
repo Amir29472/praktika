@@ -12,19 +12,17 @@
 }
 
 .wrap, .hero-inner, .barn-hero-title { max-width: var(--wrap); }
-.nav { width: min(var(--wrap), calc(100% - 32px)); }
 
 /* ============================================================
    1. УЗКИЕ ОКНА И НЕБОЛЬШИЕ НОУТБУКИ: 761–1199px
    ============================================================ */
 @media (min-width: 761px) and (max-width: 1199px) {
   /* навигация компактнее */
-  .nav { gap: 16px; padding: 9px 10px 9px 18px; }
-  .nav-links { gap: 15px; font-size: 12.5px; }
-  .nav-phone { font-size: 12.5px; }
+  .nav { gap: 14px; height: 64px; padding: 0 clamp(16px, 2.6vw, 30px); }
+  .brand svg { width: 34px; height: 34px; }
+  .nav-links { gap: 14px; font-size: 11.5px; }
+  .nav-phone { font-size: 12px; }
   .nav-cta { padding: 10px 18px; font-size: 12px; }
-  .brand svg { width: 30px; height: 30px; }
-  .brand-name { font-size: 13.5px; }
 
   /* hero: диагональ меньше — ничего не уезжает за край */
   .hero-title { font-size: clamp(40px, 5.6vw, 78px); margin: 30px 0 48px; }
@@ -143,6 +141,13 @@
   .bk-day { font-size: 13px; }
   .bk-field output, .bk-field input, .bk-field select { font-size: 15px; padding: 14px 20px; }
   .bk-total b { font-size: 23px; }
+  .bk-wizard { border-radius: 50px 110px 50px 50px; }
+  .bk-step { padding: 13px 24px 13px 15px; }
+  .bk-step i { width: 38px; height: 38px; font-size: 13px; }
+  .bk-step-txt b { font-size: 14.5px; }
+  .bk-step-txt small { font-size: 12px; }
+  .bk-cabin img { width: 52px; height: 52px; }
+  .bk-cap { font-size: 11.5px; }
 
   .barn-gallery-main { height: 560px; }
   .barn-thumb { width: 112px; height: 80px; }
@@ -171,7 +176,7 @@
   .nav-links { font-size: 15px; gap: 28px; }
   .nav-phone { font-size: 15px; }
   .nav-cta { padding: 13px 30px; font-size: 14px; }
-  .nav { padding: 12px 14px 12px 26px; gap: 30px; }
+  .nav { height: 80px; padding: 0 64px; gap: 30px; }
 
   .hero-inner { padding-top: 200px; padding-bottom: 140px; }
   .hero-title { font-size: clamp(52px, 5vw, 110px); margin: 46px 0 70px; }
@@ -249,6 +254,18 @@
   .bk-submit { padding: 24px 44px; font-size: 16px; }
   .bk-hint { font-size: 12.5px; }
   .lg { font-size: 12.5px; }
+  .bk-wizard { padding: 48px 52px; }
+  .bk-steps { gap: 18px; margin-bottom: 38px; padding-bottom: 30px; }
+  .bk-step { padding: 15px 28px 15px 17px; }
+  .bk-step i { width: 42px; height: 42px; font-size: 14px; }
+  .bk-step-txt b { font-size: 16px; }
+  .bk-step-txt small { font-size: 13px; max-width: 260px; }
+  .bk-cabin { padding: 11px 24px 11px 11px; }
+  .bk-cabin img { width: 58px; height: 58px; }
+  .bk-cabin b { font-size: 15.5px; }
+  .bk-cabin span { font-size: 12.5px; }
+  .bk-cap { font-size: 12px; }
+  .bk-right-head b { font-size: 18px; }
 
   .barn-hero { min-height: 720px; }
   .barn-hero-title h1 { font-size: clamp(42px, 4vw, 88px); }
