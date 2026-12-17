@@ -24,6 +24,19 @@ if (siteNav) {
   addEventListener('scroll', navScrolled, { passive: true });
   navScrolled();
 
+  // янтарная линия прогресса чтения по нижней кромке деки
+  const navProgress = document.getElementById('navProgress');
+  if (navProgress) {
+    const paintProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(scrollY / max, 1) : 0;
+      navProgress.style.transform = `scaleX(${p})`;
+    };
+    addEventListener('scroll', paintProgress, { passive: true });
+    addEventListener('resize', paintProgress, { passive: true });
+    paintProgress();
+  }
+
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-spy]'));
   if (navLinks.length) {
     const spySections = navLinks

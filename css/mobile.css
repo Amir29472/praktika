@@ -109,12 +109,17 @@ body[data-page] { -webkit-tap-highlight-color: transparent; }
 
   /* ---------- шапка-апбар: полноширинное стекло, логотип + телефон-кнопка ---------- */
   .nav {
-    top: 0; width: 100%; height: 62px;
+    top: 0; left: 0; right: 0; transform: none;
+    width: 100%; height: 62px;
+    display: flex; justify-content: space-between;
     gap: 10px; padding: 0 14px;
+    border-radius: 0;
+    border-left: 0; border-right: 0;
     background: rgba(7, 11, 20, 0.72);
     -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
     border-bottom-color: rgba(255, 255, 255, 0.08);
   }
+  .nav.is-scrolled { top: 0; height: 58px; }
   .brand svg { width: 34px; height: 34px; }
   .brand-name { font-size: 13px; letter-spacing: 0.1em; }
   .brand-name small { letter-spacing: 0.26em; font-size: 8.5px; }
@@ -320,6 +325,8 @@ body[data-page] { -webkit-tap-highlight-color: transparent; }
     padding: 8px 16px 8px 8px; border-radius: 18px 36px 18px 18px;
     gap: 9px;
   }
+  /* круглый индикатор выбора — только на десктопной сетке 2×2 */
+  .bk-cabin::before, .bk-cabin::after { display: none; }
   .bk-cabin img { width: 40px; height: 40px; border-radius: 13px 20px 13px 13px; }
   .bk-cabin b { font-size: 13px; }
   .bk-cabin span { font-size: 10.5px; }
