@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Барн — Barn Terskol</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/offline.css">
+</head>
+<body data-page="barn">
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="siteNav">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="btG-barn-nav" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC470"/><stop offset="1" stop-color="#E8912F"/>
+    </linearGradient>
+  </defs>
+<rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="rgba(245,169,75,0.08)" stroke="url(#btG-barn-nav)" stroke-width="1.7"/>
+      <path d="M7 33.5 L15.5 19.5 L21 29 L26.5 21.5 L41 33.5" stroke="#A8C8E8" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>
+      <path d="M13.5 34 L24 13.5 L34.5 34 Z" fill="url(#btG-barn-nav)"/>
+      <path d="M21.4 34 v-5.9 a2.6 2.6 0 0 1 5.2 0 V34 Z" fill="#0B0F1A"/>
+      <rect x="22.6" y="29.4" width="2.8" height="2.4" rx="0.7" fill="#FFD9A0"/>
+      <path d="M37.2 8.2 l0.9 2.1 2.1 0.9 -2.1 0.9 -0.9 2.1 -0.9 -2.1 -2.1 -0.9 2.1 -0.9 z" fill="#A8C8E8"/>
+</svg>
+    <span class="brand-name">BARN TERSKOL<small>ПРИЭЛЬБРУСЬЕ</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#cabins">Домики</a>
+    <a href="index.html#terskol">Терскол</a>
+    <a href="index.html#services">Услуги</a>
+    <a href="index.html#booking">Бронирование</a>
+  </div>
+  <div class="nav-side">
+    <a class="nav-phone" href="tel:+79998891501">+7 999 889-15-01</a>
+    <a class="nav-cta" href="#book">Забронировать</a>
+    <button class="nav-burger" id="navBurger" aria-label="Меню" aria-expanded="false" type="button"><i></i><i></i><i></i></button>
+  </div>
+  <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
+</nav>
+
+<!-- мобильное меню (открывается бургером) -->
+<div class="m-menu" id="mMenu" hidden>
+  <div class="m-menu-backdrop" data-mm-close></div>
+  <div class="m-menu-panel glass grain">
+    <a href="index.html">На главную</a>
+    <a href="index.html#cabins">Домики</a>
+    <a href="index.html#terskol">Терскол</a>
+    <a href="index.html#services">Услуги</a>
+    <a href="barn.html?id=1">Барн «Эльбрус»</a>
+    <a class="m-menu-tel" href="tel:+79998891501">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      +7 999 889-15-01
+    </a>
+    <a class="cta-oval" href="#book">Забронировать
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="m-menu-note">с. Терскол, ул. Эльбрусская, 36<br>заезд с 14:00 · выезд до 12:00</p>
+  </div>
+</div>
+
+<!-- ============ HERO ДОМИКА ============ -->
+<header class="barn-hero grain" id="top">
+  <div class="barn-hero-bg"><img src="img/cabin-elbrus.jpg" alt="Барн" id="bhImg"></div>
+  <div class="barn-hero-title">
+    <div class="barn-crumbs">
+      <a href="index.html">Главная</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <a href="index.html#cabins">Домики</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <span id="bhCrumb">—</span>
+    </div>
+    <h1 id="bhTitle">Загружаем…</h1>
+    <div class="barn-hero-sub">
+      <span class="barn-type-chip" id="bhType">—</span>
+      <span class="barn-hero-price" id="bhPrice">—</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+</header>
+
+<!-- ============ ТЕЛО СТРАНИЦЫ ============ -->
+<section class="barn-body grain" id="book">
+  <div class="wrap barn-cols">
+
+    <div class="barn-main">
+      <div class="barn-block barn-desc">
+        <h2>О домике</h2>
+        <p id="bhDesc">—</p>
+      </div>
+
+      <div class="barn-block">
+        <h2>Фотогалерея</h2>
+        <div class="barn-gallery-main"><img src="" alt="Фото барна" id="galMain"></div>
+        <div class="barn-thumbs" id="galThumbs"></div>
+      </div>
+
+      <div class="barn-block">
+        <h2>Что внутри</h2>
+        <div class="barn-features" id="bhFeatures"></div>
+      </div>
+    </div>
+
+    <!-- ============ САЙДБАР БРОНИ ============ -->
+    <aside class="barn-side">
+      <div class="bk-left glass grain">
+        <div class="barn-side-title">
+          <span>Свободные даты</span>
+          <b id="bsPrice">—</b>
+        </div>
+        <div class="bk-cal-nav">
+          <button type="button" class="bk-arrow" id="bkPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="bk-months" id="bkMonths"></div>
+          <button type="button" class="bk-arrow" id="bkNext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="bk-legend">
+          <span class="lg lg-free"><i></i>свободно</span>
+          <span class="lg lg-busy"><i></i>занято</span>
+          <span class="lg lg-sel"><i></i>ваши даты</span>
+        </div>
+      </div>
+
+      <div class="bk-right glass grain">
+        <div class="bk-row2">
+          <label class="bk-field"><span>Заезд</span><output id="bkIn">—</output></label>
+          <label class="bk-field"><span>Выезд</span><output id="bkOut">—</output></label>
+        </div>
+        <label class="bk-field"><span>Гостей</span>
+          <select id="bkGuests"></select>
+        </label>
+        <label class="bk-field"><span>Имя</span>
+          <input id="bkName" type="text" autocomplete="name" placeholder="Аслан">
+        </label>
+        <label class="bk-field"><span>Телефон</span>
+          <input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (999) 123-45-67">
+        </label>
+        <div class="bk-total">
+          <div><span id="bkNights">0 ночей</span> × <span id="bkRate">—</span></div>
+          <b id="bkSum">—</b>
+        </div>
+        <button class="cta-oval bk-submit" id="bkSubmit" type="button">Забронировать
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="bk-hint">Заезд с 14:00, выезд до 12:00 · минимум 2 ночи. Подтверждение придёт по телефону или в Telegram.</p>
+        <div class="bk-msg" id="bkMsg" hidden></div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ============ ДРУГИЕ БАРНЫ ============ -->
+<section class="barn-others grain">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal"><span class="kicker">Посмотрите также</span>Другие барны</h2>
+    </div>
+    <div class="barn-others-grid" id="othersGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="grain" id="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="index.html#top">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="btG-barn-foot" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFC470"/><stop offset="1" stop-color="#E8912F"/>
+        </linearGradient>
+      </defs>
+<rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="rgba(245,169,75,0.08)" stroke="url(#btG-barn-foot)" stroke-width="1.7"/>
+          <path d="M7 33.5 L15.5 19.5 L21 29 L26.5 21.5 L41 33.5" stroke="#A8C8E8" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>
+          <path d="M13.5 34 L24 13.5 L34.5 34 Z" fill="url(#btG-barn-foot)"/>
+          <path d="M21.4 34 v-5.9 a2.6 2.6 0 0 1 5.2 0 V34 Z" fill="#0B0F1A"/>
+          <rect x="22.6" y="29.4" width="2.8" height="2.4" rx="0.7" fill="#FFD9A0"/>
+          <path d="M37.2 8.2 l0.9 2.1 2.1 0.9 -2.1 0.9 -0.9 2.1 -0.9 -2.1 -2.1 -0.9 2.1 -0.9 z" fill="#A8C8E8"/>
+    </svg>
+        <span class="brand-name">BARN TERSKOL<small>ПРИЭЛЬБРУСЬЕ</small></span>
+      </a>
+      <div class="foot-col">
+        <h5>Адрес</h5>
+        КБР, Эльбрусский район,<br>с. Терскол, ул. Эльбрусская, 36
+      </div>
+      <div class="foot-col">
+        <h5>Связь</h5>
+        <a href="tel:+79998891501">+7 999 889-15-01</a><br>
+        <a href="tel:+79931606294">+7 993 160-62-94</a><br>
+        <a href="mailto:barn-terskol.info@yandex.ru">barn-terskol.info@yandex.ru</a>
+      </div>
+      <div class="foot-col">
+        <h5>Заезд</h5>
+        check-in 14:00 · check-out 12:00<br>минимальный срок — 2 ночи
+      </div>
+    </div>
+    <hr class="metal-line foot-line">
+    <div class="copy">
+      <span>© 2026 Barn Terskol — барнхаусы в Приэльбрусье</span>
+      <span>КБР, Эльбрусский район, с. Терскол</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/defaults.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/barn.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/offline.js"></script>
+</body>
+</html>
